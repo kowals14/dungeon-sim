@@ -1,0 +1,28 @@
+package io.github.kowals14.dungeonsim.backend.game.model;
+
+import java.util.UUID;
+
+public class Player {
+    private final UUID playerId;
+    private Character character;
+
+    public Player() {
+        playerId = UUID.randomUUID();
+    }
+
+    public Player(UUID playerId) {
+        this.playerId = playerId;
+    }
+
+    public void createCharacter(String name) {
+        character = new Character(name);
+    }
+
+    public UUID getPlayerId() {
+        return playerId;
+    }
+
+    public Character getCharacter() {
+        return character;
+    }
+}
