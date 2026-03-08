@@ -3,6 +3,7 @@ package io.github.kowals14.dungeonsim.backend.game.service;
 import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
 import io.github.kowals14.dungeonsim.backend.game.model.*;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -22,14 +23,12 @@ public class CharacterService {
 
         Dungeon dungeon = new Dungeon();
         testDungeonMap.put(dungeon.getDungeonId(), dungeon);
-        System.out.println("Added dungeon (dungeonId: " + dungeon.getDungeonId() + ").");
+        System.out.println("Added " + dungeon);
 
         Player player = new Player();
-        player.createCharacter("Player1");
+        player.createCharacter("Bob");
         testPlayerMap.put(player.getPlayerId(), player);
-        System.out.println("Added player " + player.getPlayerId() +
-                " with character " + player.getCharacter().getName() +
-                " (characterId: " + player.getCharacter().getCharacterId() + ").");
+        System.out.println("Added " + player);
 
         spawnCharacter(dungeon.getDungeonId(), 0, 0);
         spawnPlayer(dungeon.getDungeonId(), player.getPlayerId(), 2, 0);
@@ -54,26 +53,22 @@ public class CharacterService {
                 }
                 break;
             case "move":
+                Vector2D srcPosition = room.getCharacterPosition(characterId);
                 if (tile.getType().equals(TileType.EMPTY)) {
-                    int[] characterPosition = room.getCharacterPosition(characterId);
-                    Tile srcTile = room.getTile(characterPosition[0], characterPosition[1]);
+                    Tile srcTile = room.getTile(srcPosition);
                     srcTile.setCharacter(null);
                     tile.setCharacter(actor);
-                    room.setCharacterPosition(characterId, new int[] {targetX, targetY});
-                    System.out.println("Moved " + actor.getName() + " (characterId: " + characterId + ") from {" +
-                            characterPosition[0] + ", " + characterPosition[1] + "} to {" + targetX + ", " + targetY + "}.");
+                    room.setCharacterPosition(characterId, new Vector2D(targetX, targetY));
+                    System.out.println("Moved " + actor + " from " + srcPosition +
+                            " to {" + targetX + ", " + targetY + "}.");
                 }
                 else if (tile.getType().equals(TileType.OBSTACLE)) {
-                    int[] characterPosition = room.getCharacterPosition(characterId);
-                    System.out.println("Cannot move " + actor.getName() + " (characterId: " + characterId +
-                            ") from {" + characterPosition[0] + ", " + characterPosition[1] +
-                            "} to {" + targetX + ", " + targetY + "} due to obstacle.");
+                    System.out.println("Cannot move " + actor + " from " + srcPosition +
+                            " to {" + targetX + ", " + targetY + "} due to obstacle.");
                 }
                 else if (tile.getType().equals(TileType.CHARACTER)) {
-                    int[] characterPosition = room.getCharacterPosition(characterId);
-                    System.out.println("Cannot move " + actor.getName() + " (characterId: " + characterId +
-                            ") from {" + characterPosition[0] + ", " + characterPosition[1] +
-                            "} to {" + targetX + ", " + targetY + "} due to another character.");
+                    System.out.println("Cannot move " + actor + " from " + srcPosition +
+                            " to {" + targetX + ", " + targetY + "} due to another character.");
                 }
                 break;
             default:
@@ -93,10 +88,9 @@ public class CharacterService {
 
         if (tile.getType().equals(TileType.EMPTY)) {
             room.addCharacter(character);
-            room.setCharacterPosition(character.getCharacterId(), new int[] {targetX, targetY});
+            room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
             tile.setCharacter(character);
-            System.out.println("Spawned " + character.getName() + " (characterId: " + character.getCharacterId() +
-                    ") for player (playerId: " + player.getPlayerId() + ").");
+            System.out.println("Spawned " + player);
         }
     }
 
@@ -112,9 +106,9 @@ public class CharacterService {
 
         if (tile.getType().equals(TileType.EMPTY)) {
             room.addCharacter(character);
-            room.setCharacterPosition(character.getCharacterId(), new int[] {targetX, targetY});
+            room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
             tile.setCharacter(character);
-            System.out.println("Spawned " + character.getName() + " (characterId: " + character.getCharacterId() + ").");
+            System.out.println("Spawned " + character);
         }
     }
 }

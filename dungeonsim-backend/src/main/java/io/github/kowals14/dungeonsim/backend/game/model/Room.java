@@ -2,6 +2,7 @@ package io.github.kowals14.dungeonsim.backend.game.model;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.TileSurface;
 import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 
 import java.util.*;
 
@@ -10,13 +11,13 @@ public class Room {
     private Tile[][] tiles;
     private List<Room> connectedRooms;
     private Map<UUID, Character> characters;
-    private Map<UUID, int[]> characterPositions;
+    private Map<UUID, Vector2D> characterPositions;
 
     public Room() {
         roomId              = UUID.randomUUID();
         connectedRooms      = new ArrayList<Room>();
         characters          = new HashMap<UUID, Character>();
-        characterPositions  = new HashMap<UUID, int[]>();
+        characterPositions  = new HashMap<UUID, Vector2D>();
         tiles = new Tile[][] {
                 {
                     new Tile(TileType.EMPTY, TileSurface.NORMAL),
@@ -48,6 +49,10 @@ public class Room {
         return tiles[x][y];
     }
 
+    public Tile getTile(Vector2D vector2D) {
+        return tiles[vector2D.getX()][vector2D.getY()];
+    }
+
     public List<Room> getConnectedRooms() {
         return connectedRooms;
     }
@@ -58,11 +63,9 @@ public class Room {
 
     public int getCharacterCount() { return characters.size(); }
 
-    public int[] getCharacterPosition(UUID id) { return characterPositions.get(id); }
+    public Vector2D getCharacterPosition(UUID id) { return characterPositions.get(id); }
 
-    public void setCharacterPosition(UUID id, int[] position) {
-        if(position.length == 2) characterPositions.put(id, position);
-    }
+    public void setCharacterPosition(UUID id, Vector2D position) { characterPositions.put(id, position); }
 
     public void addCharacter(Character character) { characters.put(character.getCharacterId(), character); }
 }

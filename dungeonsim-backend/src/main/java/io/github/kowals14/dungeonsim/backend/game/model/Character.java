@@ -7,19 +7,13 @@ import java.util.UUID;
 public class Character {
     private UUID characterId;
     private String name;
-    private int health;
-    private int defense;
-    private int strength;
-    private int speed;
+    private StatBlock stats;
     private Weapon weapon;
 
     public Character(String name) {
         this.characterId = UUID.randomUUID();
         this.name = name;
-        this.health = 5;
-        this.defense = 5;
-        this.strength = 5;
-        this.speed = 5;
+        this.stats = new StatBlock(5, 5, 5, 5);
         this.weapon = new Weapon();
     }
 
@@ -31,27 +25,16 @@ public class Character {
         return name;
     }
 
-    public int getHealth() {
-        return health;
-    }
+    public StatBlock getStats() { return stats; }
 
     public void applyDamage(int amount) {
-        health -= amount;
+        stats.setHealth(stats.getHealth() - amount);
     }
 
-    public int getStrength() {
-        return strength;
-    }
+    public Weapon getWeapon() { return weapon; }
 
-    public int getDefense() {
-        return defense;
-    }
-
-    public Weapon getWeapon() {
-        return weapon;
-    }
-
-    public int getSpeed() {
-        return speed;
+    @Override
+    public String toString() {
+        return name + " (characterId: " + characterId + ")";
     }
 }

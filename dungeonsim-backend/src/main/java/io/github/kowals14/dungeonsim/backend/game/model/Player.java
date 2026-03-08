@@ -25,4 +25,9 @@ public class Player {
     public Character getCharacter() {
         return character;
     }
+
+    @Override
+    public String toString() {
+        return "Player (playerId: " + playerId + ") -> " + character.toString();
+    }
 }

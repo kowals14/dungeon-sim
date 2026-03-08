@@ -11,25 +11,26 @@ public class CombatService {
     public void attack(Character actor, Character target) {
         int hitRoll = actor.getWeapon().getHitDie().roll();
         int defRoll = D20.roll();
-        int attackTotal = actor.getStrength() + hitRoll;
-        int defenseTotal = target.getDefense() + defRoll;
+        int attackTotal = actor.getStats().getStrength() + hitRoll;
+        int defenseTotal = target.getStats().getDefense() + defRoll;
 
-        System.out.println(actor.getName() + " (characterId: " + actor.getCharacterId() + ") rolled " +
-                hitRoll + " + " + actor.getStrength() + " STR = " + attackTotal + ".");
-        System.out.println(target.getName() + " (characterId: " + target.getCharacterId() + ") rolled " +
-                defRoll + " + " + target.getDefense() + " DEF = " + defenseTotal + ".");
+        System.out.println(actor + " rolled " +
+                hitRoll + " + " + actor.getStats().getStrength() + " STR = " + attackTotal + ".");
+        System.out.println(target + " rolled " +
+                defRoll + " + " + target.getStats().getDefense() + " DEF = " + defenseTotal + ".");
 
         if (attackTotal > defenseTotal) {
+            //TODO: Death checks
             int damage = actor.getWeapon().getDmgDie().roll();
             target.applyDamage(damage);
-            System.out.println(actor.getName() + " hit " + target.getName() + " (characterId: " +
-                    target.getCharacterId() + ") for " + damage + " damage. " + target.getName() + " has " +
-                    target.getHealth() + " HP remaining.");
+            System.out.println(actor.getName() + " hit " + target.getName() + " for " + damage + " damage. " +
+                    target.getName() + " has " + target.getStats().getHealth() + " HP remaining.");
         } else {
-            System.out.println(actor.getName() + " missed " + target.getName() + " (characterId: " +
-                    target.getCharacterId() + ").");
+            System.out.println(actor.getName() + " missed " + target.getName() + ".");
         }
     }
+
+    //TODO: evaluate attack range
 
 }
 

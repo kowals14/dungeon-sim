@@ -13,4 +13,8 @@ public class Dice {
     public int roll() {
         return random.nextInt(sides) + 1;
     }
+
+    public int getSides() {
+        return sides;
+    }
 }

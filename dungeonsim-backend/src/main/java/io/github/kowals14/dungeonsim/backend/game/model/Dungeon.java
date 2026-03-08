@@ -31,4 +31,9 @@ public class Dungeon {
     public Room getCurrentRoom() {
         return currentRoom;
     }
+
+    @Override
+    public String toString() {
+        return "Dungeon (dungeonId: " + dungeonId + ") Players: " + players.size() + " Rooms: " + rooms.size();
+    }
 }
