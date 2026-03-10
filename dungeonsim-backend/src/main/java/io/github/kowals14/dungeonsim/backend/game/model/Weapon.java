@@ -9,18 +9,22 @@ public class Weapon {
     private final Dice dmgDie;
     private final WeaponType type;
 
-    public Weapon(String name, Dice hitDie, Dice dmgDie, WeaponType type) {
+    private final int range;
+
+    public Weapon(String name, Dice hitDie, Dice dmgDie, WeaponType type, int range) {
         this.name = name;
         this.hitDie = hitDie;
         this.dmgDie = dmgDie;
         this.type = type;
+        this.range = range;
     }
 
     public Weapon() {
-        this.name = "Weapon";
+        this.name = "Sword";
         this.hitDie = new Dice(20);
         this.dmgDie = new Dice(6);
         this.type = WeaponType.MELEE;
+        this.range = 1;
     }
 
     public String getName() {
@@ -39,8 +43,13 @@ public class Weapon {
         return type;
     }
 
+    public int getRange() {
+        return range;
+    }
+
     @Override
     public String toString() {
-        return name + " [" + type + "] HitDie: d" + hitDie.getSides() + " DamageDie: d" + dmgDie.getSides();
+        return name + " ([" + type + "] Range: " + range + " tile(s) HitDie: d" + hitDie.getSides() +
+                " DamageDie: d" + dmgDie.getSides() + ")";
     }
 }

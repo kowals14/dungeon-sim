@@ -20,19 +20,28 @@ public class Room {
         characterPositions  = new HashMap<UUID, Vector2D>();
         tiles = new Tile[][] {
                 {
-                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
                         new Tile(TileType.EMPTY, TileSurface.NORMAL),
                         new Tile(TileType.EMPTY, TileSurface.NORMAL)
                 },
                 {
+                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                        new Tile(TileType.EMPTY, TileSurface.NORMAL)
+                },
+                {
+                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
                     new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
-                        new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL)
+                    new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
+                    new Tile(TileType.OBSTACLE, TileSurface.NORMAL)
                 },
                 {
                     new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL)
+                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                    new Tile(TileType.EMPTY, TileSurface.NORMAL)
                 }
         };
     }
