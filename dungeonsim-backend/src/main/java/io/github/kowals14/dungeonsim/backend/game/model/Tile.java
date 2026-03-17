@@ -18,11 +18,6 @@ public class Tile {
         return character;
     }
 
-    /**
-     * Sets the character that is standing on the tile and sets the tile's type as TileType.CHARACTER,
-     * if character is null tile will be set as TileType.EMPTY
-     * @param character
-     */
     public void setCharacter(Character character) {
         if(character == null) {
             type = TileType.EMPTY;

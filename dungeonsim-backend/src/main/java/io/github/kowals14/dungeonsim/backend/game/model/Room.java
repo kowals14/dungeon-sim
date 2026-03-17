@@ -74,6 +74,8 @@ public class Room {
 
     public Vector2D getCharacterPosition(UUID id) { return characterPositions.get(id); }
 
+    public Vector2D getCharacterPosition(Character character) { return characterPositions.get(character.getCharacterId()); }
+
     public void setCharacterPosition(UUID id, Vector2D position) { characterPositions.put(id, position); }
 
     public void addCharacter(Character character) { characters.put(character.getCharacterId(), character); }

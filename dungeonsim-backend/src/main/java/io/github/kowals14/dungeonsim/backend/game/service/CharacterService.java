@@ -1,6 +1,5 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
 import io.github.kowals14.dungeonsim.backend.game.enums.WeaponType;
 import io.github.kowals14.dungeonsim.backend.game.model.*;
@@ -55,28 +54,12 @@ public class CharacterService {
         Tile actorTile  = room.getTile(actorPosition);
 
         Character actor = room.getCharacter(actorId);
+        Character target = targetTile.getCharacter();
 
         switch (command) {
             case "attack":
-                if (targetTile.getType().equals(TileType.CHARACTER)) {
-                    Character target = targetTile.getCharacter();
-                    if(target.getStatus() == CharacterStatus.ALIVE) {
-                        if (combatService.inRange(actor.getWeapon(), actorPosition, targetPosition)) {
-                            combatService.attack(actor, target);
-                            combatService.statusCheck(target);
-                        }
-                        else {
-                            System.out.println(actor + " cannot attack " + target + ", " + targetPosition +
-                                    " is outside of range for " + actor.getWeapon());
-                        }
-                    }
-                    else {
-                        System.out.println(actor + " cannot attack " + target + ", they are dead.");
-                    }
-                }
-                else {
-                    System.out.println(actor + " cannot attack " + targetPosition + ", there is no target.");
-                }
+                if (targetTile.getType().equals(TileType.CHARACTER))
+                    combatService.attack(room, actor, target);
                 break;
             case "move":
                 if (targetTile.getType().equals(TileType.EMPTY)) {
