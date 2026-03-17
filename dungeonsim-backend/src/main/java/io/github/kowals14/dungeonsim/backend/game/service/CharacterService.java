@@ -15,11 +15,13 @@ import java.util.UUID;
 @Service
 public class CharacterService {
     private final CombatService combatService;
+    private final MovementService movementService;
     private Map<UUID, Dungeon> testDungeonMap;
     private Map<UUID, Player> testPlayerMap;
 
-    public CharacterService(CombatService combatService) {
+    public CharacterService(CombatService combatService, MovementService movementService) {
         this.combatService = combatService;
+        this.movementService = movementService;
         testPlayerMap  = new HashMap<UUID, Player>();
         testDungeonMap = new HashMap<UUID, Dungeon>();
 
@@ -46,37 +48,15 @@ public class CharacterService {
             int targetY
     ) {
         Room room = testDungeonMap.get(dungeonId).getCurrentRoom();
-
-        Vector2D actorPosition  = room.getCharacterPosition(actorId);
         Vector2D targetPosition = new Vector2D(targetX, targetY);
-
-        Tile targetTile = room.getTile(targetX, targetY);
-        Tile actorTile  = room.getTile(actorPosition);
-
         Character actor = room.getCharacter(actorId);
-        Character target = targetTile.getCharacter();
 
         switch (command) {
             case "attack":
-                if (targetTile.getType().equals(TileType.CHARACTER))
-                    combatService.attack(room, actor, target);
+                combatService.attack(room, actor, targetPosition);
                 break;
             case "move":
-                if (targetTile.getType().equals(TileType.EMPTY)) {
-                    actorTile.setCharacter(null);
-                    targetTile.setCharacter(actor);
-                    room.setCharacterPosition(actorId, new Vector2D(targetX, targetY));
-                    System.out.println("Moved " + actor + " from " + actorPosition +
-                            " to " + targetPosition + ".");
-                }
-                else if (targetTile.getType().equals(TileType.OBSTACLE)) {
-                    System.out.println("Cannot move " + actor + " from " + actorPosition +
-                            " to " + targetPosition + " due to obstacle.");
-                }
-                else if (targetTile.getType().equals(TileType.CHARACTER)) {
-                    System.out.println("Cannot move " + actor + " from " + actorPosition +
-                            " to " + targetPosition + " due to another character.");
-                }
+                movementService.move(room, actor, targetPosition);
                 break;
             default:
         }

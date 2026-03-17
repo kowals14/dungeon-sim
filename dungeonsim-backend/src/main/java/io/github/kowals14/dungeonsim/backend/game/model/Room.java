@@ -35,7 +35,7 @@ public class Room {
                     new Tile(TileType.EMPTY, TileSurface.NORMAL),
                     new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
                     new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
-                    new Tile(TileType.OBSTACLE, TileSurface.NORMAL)
+                    new Tile(TileType.EMPTY, TileSurface.NORMAL)
                 },
                 {
                     new Tile(TileType.EMPTY, TileSurface.NORMAL),
@@ -70,13 +70,23 @@ public class Room {
         return characters.get(id);
     }
 
+    public Character getCharacter(int x, int y) {
+        return tiles[x][y].getType().equals(TileType.CHARACTER) ? tiles[x][y].getCharacter() : null; }
+
+    public Character getCharacter(Vector2D characterPosition) {
+        return getCharacter(characterPosition.getX(), characterPosition.getY()); }
+
     public int getCharacterCount() { return characters.size(); }
 
     public Vector2D getCharacterPosition(UUID id) { return characterPositions.get(id); }
 
-    public Vector2D getCharacterPosition(Character character) { return characterPositions.get(character.getCharacterId()); }
+    public Vector2D getCharacterPosition(Character character) {
+        return characterPositions.get(character.getCharacterId()); }
 
     public void setCharacterPosition(UUID id, Vector2D position) { characterPositions.put(id, position); }
+
+    public void setCharacterPosition(Character character, Vector2D position) {
+        characterPositions.put(character.getCharacterId(), position); }
 
     public void addCharacter(Character character) { characters.put(character.getCharacterId(), character); }
 }

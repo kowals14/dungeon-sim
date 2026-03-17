@@ -7,7 +7,6 @@ import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
 import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,6 +38,6 @@ public class CombatServiceTest
         room.setCharacterPosition(actor.getCharacterId(), new Vector2D(ax, ay));
         room.setCharacterPosition(target.getCharacterId(), new Vector2D(tx, ty));
 
-        assertEquals(expected, combatService.attack(room, actor, target));
+        assertEquals(expected, combatService.attack(room, actor, new Vector2D(tx, ty)));
     }
 }
