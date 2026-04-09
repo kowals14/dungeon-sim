@@ -8,7 +8,6 @@ import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.utility.GridUtils;
 import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 @Service
 public class MovementService {

@@ -1,0 +1,32 @@
+package io.github.kowals14.dungeonsim.backend.game.service;
+
+import io.github.kowals14.dungeonsim.backend.game.enums.WeaponType;
+import io.github.kowals14.dungeonsim.backend.game.model.Player;
+import io.github.kowals14.dungeonsim.backend.game.model.Weapon;
+import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+@Service
+public class PlayerService {
+
+    private Map<UUID, Player> testPlayerMap;
+
+    public PlayerService() {
+        testPlayerMap  = new HashMap<UUID, Player>();
+        Player player = new Player();
+        player.createCharacter("Bob");
+        player.getCharacter().setWeapon(
+                new Weapon("Bow", new Dice(20), new Dice(6), WeaponType.RANGED, 2));
+        testPlayerMap.put(player.getPlayerId(), player);
+        System.out.println("Added " + player);
+    }
+
+    public Player getPlayer(UUID playerId) {
+        return testPlayerMap.get(playerId);
+    }
+
+}

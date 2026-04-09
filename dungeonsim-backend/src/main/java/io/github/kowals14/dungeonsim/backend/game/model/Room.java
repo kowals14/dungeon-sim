@@ -12,6 +12,7 @@ public class Room {
     private List<Room> connectedRooms;
     private Map<UUID, Character> characters;
     private Map<UUID, Vector2D> characterPositions;
+    private Round round;
 
     public Room() {
         roomId              = UUID.randomUUID();
@@ -44,6 +45,8 @@ public class Room {
                     new Tile(TileType.EMPTY, TileSurface.NORMAL)
                 }
         };
+
+        round = new Round();
     }
 
     public UUID getRoomId() {
@@ -82,6 +85,10 @@ public class Room {
 
     public Vector2D getCharacterPosition(Character character) {
         return characterPositions.get(character.getCharacterId()); }
+
+    public Round getRound() {
+        return round;
+    }
 
     public void setCharacterPosition(UUID id, Vector2D position) { characterPositions.put(id, position); }
 
