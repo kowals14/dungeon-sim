@@ -18,6 +18,10 @@ public class Player {
         character = new Character(name);
     }
 
+    public void createCharacter(String name, UUID uuid) {
+        character = new Character(name, uuid);
+    }
+
     public UUID getPlayerId() {
         return playerId;
     }

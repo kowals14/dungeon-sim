@@ -18,6 +18,14 @@ public class Dungeon {
         currentRoom = rooms.get(0);
     }
 
+    public Dungeon(UUID uuid) {
+        dungeonId   = uuid;
+        players     = new ArrayList<Player>();
+        rooms       = new ArrayList<Room>();
+        rooms.add(new Room());
+        currentRoom = rooms.get(0);
+    }
+
     public void addPlayer(Player player) {
         if(!players.contains(player)) {
             players.add(player);

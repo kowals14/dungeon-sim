@@ -44,11 +44,18 @@ public class GameController {
         return "received";
     }
 
-    @PostMapping("dungeon/create")
+    @PostMapping("/dungeon/create")
     public String createDungeon(
             @RequestParam(required = true) UUID playerID
     ) {
         dungeonService.createDungeon(playerID);
         return "received";
+    }
+
+    @GetMapping("/dungeon/round")
+    public String getRound(
+            @RequestParam(required = true) UUID dungeonId
+    ) {
+        return dungeonService.getDungeon(dungeonId).getCurrentRoom().getRound().toString();
     }
 }

@@ -79,6 +79,8 @@ public class Room {
     public Character getCharacter(Vector2D characterPosition) {
         return getCharacter(characterPosition.getX(), characterPosition.getY()); }
 
+    public Map<UUID, Character> getCharacters() { return characters; }
+
     public int getCharacterCount() { return characters.size(); }
 
     public Vector2D getCharacterPosition(UUID id) { return characterPositions.get(id); }
@@ -90,10 +92,13 @@ public class Room {
         return round;
     }
 
+    public void setRound(Round round) { this.round = new Round(round); }
+
     public void setCharacterPosition(UUID id, Vector2D position) { characterPositions.put(id, position); }
 
     public void setCharacterPosition(Character character, Vector2D position) {
         characterPositions.put(character.getCharacterId(), position); }
 
     public void addCharacter(Character character) { characters.put(character.getCharacterId(), character); }
+
 }

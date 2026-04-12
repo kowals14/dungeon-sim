@@ -27,6 +27,14 @@ public class Character {
         this.status = CharacterStatus.ALIVE;
     }
 
+    public Character(String name, UUID uuid) {
+        this.characterId = uuid;
+        this.name = name;
+        this.stats = new StatBlock(5, 5, 5, 5);
+        this.weapon = new Weapon();
+        this.status = CharacterStatus.ALIVE;
+    }
+
     public UUID getCharacterId() {
         return characterId;
     }

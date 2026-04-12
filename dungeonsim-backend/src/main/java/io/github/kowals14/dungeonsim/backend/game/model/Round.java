@@ -11,8 +11,13 @@ public class Round {
         currentTurnIndex = 0;
     }
 
-    public Round(List<UUID> characterIds, boolean shuffle) {
-        turnOrder = new ArrayList<>(characterIds);
+    public Round(Round round) {
+        this.turnOrder = round.turnOrder;
+        this.currentTurnIndex = round.currentTurnIndex;
+    }
+
+    public Round(Set<UUID> actorIdSet, boolean shuffle) {
+        turnOrder = new ArrayList<>(actorIdSet);
         currentTurnIndex = 0;
 
         if(shuffle) {
@@ -27,5 +32,10 @@ public class Round {
     public void nextTurn() {
         assert(!turnOrder.isEmpty());
         currentTurnIndex = (currentTurnIndex + 1) % turnOrder.size();
+    }
+
+    @Override
+    public String toString() {
+        return "Round (turnOrder: " + turnOrder.toString() + ", currentTurnIndex: " + currentTurnIndex + ")";
     }
 }

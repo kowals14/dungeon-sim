@@ -1,5 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
+import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.model.Player;
@@ -31,16 +32,22 @@ public class DungeonService {
         this.roundService = roundService;
     }
 
-    // Currently no repo, just using map for now. Spawning logic is temporarily here just for testing
+    // TODO: CONNECT DUNGEON SERVICE TO REPO TO PULL FROM DB LATER, THIS IS ONLY FOR TESTING
     public void createDungeon(UUID playerId) {
-        Dungeon dungeon = new Dungeon();
+        Dungeon dungeon = new Dungeon(UUID.fromString("bc707ff9-b358-42e8-9b33-e617c521f658"));
         testDungeonMap.put(dungeon.getDungeonId(), dungeon);
-        System.out.println("Added " + dungeon);
 
         Player player = playerService.getPlayer(playerId);
+        dungeon.addPlayer(player);
 
-        characterService.spawnCharacter(dungeon.getCurrentRoom(), 0, 0);
-        characterService.spawnPlayer(dungeon.getCurrentRoom(), playerService.getPlayer(playerId), 2, 0);
+        System.out.println("Added " + dungeon);
+
+        Character npc = new Character("NPC", UUID.fromString("aad90bde-8b39-46ec-9708-62f900aed77b"));
+
+        characterService.spawnCharacter(dungeon.getCurrentRoom(), npc,0, 0);
+        characterService.spawnPlayer(dungeon.getCurrentRoom(), player, 2, 0);
+
+        roundService.resetRound(dungeon.getCurrentRoom());
     }
 
     public void commandCharacter(
@@ -54,8 +61,16 @@ public class DungeonService {
         Character actor = room.getCharacter(actorId);
         Vector2D targetPosition = new Vector2D(targetX, targetY);
 
-        roundService.validateTurn(room);
-        characterService.commandCharacter(room, actor, targetPosition, command);
+        if(roundService.validateTurn(room, actor)) {
+            if(characterService.commandCharacter(room, actor, targetPosition, command)
+                            .equals(CommandResult.COMMAND_FAILED)) {
+                System.out.println("Command failed, retry.");
+            }
+            else {
+                System.out.println("Command succeeded, next turn.");
+                roundService.nextTurn(room);
+            }
+        }
     }
 
     public Dungeon getDungeon(UUID dungeonId) {

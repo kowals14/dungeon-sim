@@ -17,8 +17,11 @@ public class PlayerService {
 
     public PlayerService() {
         testPlayerMap  = new HashMap<UUID, Player>();
-        Player player = new Player();
-        player.createCharacter("Bob");
+
+        // TODO: GET RID OF THIS AND CONNECT TO REPO, THESE VALUES ARE MEANT ONLY FOR TESTING
+        Player player = new Player(UUID.fromString("9a898009-ab15-4bae-98de-070bd43de221"));
+        player.createCharacter("Bob", UUID.fromString("9287e03d-aca4-49bc-92ef-cdb8f82266ba"));
+
         player.getCharacter().setWeapon(
                 new Weapon("Bow", new Dice(20), new Dice(6), WeaponType.RANGED, 2));
         testPlayerMap.put(player.getPlayerId(), player);

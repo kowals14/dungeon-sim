@@ -1,5 +1,8 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
+import io.github.kowals14.dungeonsim.backend.game.enums.AttackResult;
+import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
+import io.github.kowals14.dungeonsim.backend.game.enums.MovementResult;
 import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Player;
@@ -7,6 +10,8 @@ import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 
 @Service
@@ -19,7 +24,7 @@ public class CharacterService {
         this.movementService = movementService;
     }
 
-    public void commandCharacter(
+    public CommandResult commandCharacter(
             Room room,
             Character actor,
             Vector2D targetPosition,
@@ -27,13 +32,20 @@ public class CharacterService {
     ) {
         switch (command) {
             case "attack":
-                combatService.attack(room, actor, targetPosition);
+                if(!combatService.attack(room, actor, targetPosition).equals(AttackResult.SUCCESS)) {
+                    return CommandResult.COMMAND_FAILED;
+                }
                 break;
             case "move":
-                movementService.move(room, actor, targetPosition);
+                if(!movementService.move(room, actor, targetPosition).equals(MovementResult.SUCCESS)) {
+                    return CommandResult.COMMAND_FAILED;
+                };
                 break;
             default:
+                return CommandResult.COMMAND_FAILED;
         }
+
+        return CommandResult.COMMAND_SUCCESS;
     }
 
     public void spawnPlayer(
@@ -55,11 +67,11 @@ public class CharacterService {
 
     public void spawnCharacter(
             Room room,
+            Character character,
             int targetX,
             int targetY
     ) {
         Tile tile = room.getTile(targetX, targetY);
-        Character character = new Character("NPC" + room.getCharacterCount());
 
         if (tile.getType().equals(TileType.EMPTY)) {
             room.addCharacter(character);
