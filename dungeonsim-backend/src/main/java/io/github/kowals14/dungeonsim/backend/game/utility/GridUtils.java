@@ -1,8 +1,9 @@
 package io.github.kowals14.dungeonsim.backend.game.utility;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.shared.enums.TileType;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 
 public class GridUtils {
     //Bresenham's Line Algorithm

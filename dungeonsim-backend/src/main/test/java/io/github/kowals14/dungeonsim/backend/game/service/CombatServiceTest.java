@@ -1,12 +1,12 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.AttackResult;
-import io.github.kowals14.dungeonsim.backend.game.enums.WeaponType;
+import io.github.kowals14.dungeonsim.shared.enums.WeaponType;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
-import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;

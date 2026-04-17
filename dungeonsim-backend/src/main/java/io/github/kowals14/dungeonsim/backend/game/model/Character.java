@@ -1,11 +1,7 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.CharacterStatus;
-import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
-import org.hibernate.resource.jdbc.internal.AbstractLogicalConnectionImplementor;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 public class Character {

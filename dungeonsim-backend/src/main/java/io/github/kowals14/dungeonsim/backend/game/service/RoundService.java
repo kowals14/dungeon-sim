@@ -1,10 +1,9 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Round;
-import org.apache.tomcat.util.net.TLSClientHelloExtractor;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;

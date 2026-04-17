@@ -1,51 +1,55 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.TileSurface;
-import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
-import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
+import io.github.kowals14.dungeonsim.shared.enums.TileSurface;
+import io.github.kowals14.dungeonsim.shared.enums.TileType;
+import io.github.kowals14.dungeonsim.shared.utility.Matrix;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 
 import java.util.*;
 
+
+
 public class Room {
     private final UUID roomId;
-    private Tile[][] tiles;
+    private Matrix<Tile> tiles;
     private List<Room> connectedRooms;
     private Map<UUID, Character> characters;
     private Map<UUID, Vector2D> characterPositions;
     private Round round;
+
+    Tile[][] testTileMap = {
+        {
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL)
+        },
+        {
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL)
+        },
+        {
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
+                new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL)
+        },
+        {
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL),
+                new Tile(TileType.EMPTY, TileSurface.NORMAL)
+        }
+    };
 
     public Room() {
         roomId              = UUID.randomUUID();
         connectedRooms      = new ArrayList<Room>();
         characters          = new HashMap<UUID, Character>();
         characterPositions  = new HashMap<UUID, Vector2D>();
-        tiles = new Tile[][] {
-                {
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL)
-                },
-                {
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                        new Tile(TileType.EMPTY, TileSurface.NORMAL)
-                },
-                {
-                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                    new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
-                    new Tile(TileType.OBSTACLE, TileSurface.NORMAL),
-                    new Tile(TileType.EMPTY, TileSurface.NORMAL)
-                },
-                {
-                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                    new Tile(TileType.EMPTY, TileSurface.NORMAL),
-                    new Tile(TileType.EMPTY, TileSurface.NORMAL)
-                }
-        };
-
+        tiles = new Matrix<Tile>(4, 4, testTileMap );
         round = new Round();
     }
 
@@ -53,17 +57,13 @@ public class Room {
         return roomId;
     }
 
-    public Tile[][] getTiles() {
-        return tiles;
-    }
+    public Matrix<Tile> getTiles() { return tiles; }
 
     public Tile getTile(int x, int y) {
-        return tiles[x][y];
+        return tiles.get(x, y);
     }
 
-    public Tile getTile(Vector2D vector2D) {
-        return tiles[vector2D.getX()][vector2D.getY()];
-    }
+    public Tile getTile(Vector2D vector2D) { return tiles.get(vector2D.getX(),vector2D.getY()); }
 
     public List<Room> getConnectedRooms() {
         return connectedRooms;
@@ -74,7 +74,9 @@ public class Room {
     }
 
     public Character getCharacter(int x, int y) {
-        return tiles[x][y].getType().equals(TileType.CHARACTER) ? tiles[x][y].getCharacter() : null; }
+        return tiles.get(x, y)
+                .getType()
+                .equals(TileType.CHARACTER) ? characters.get(tiles.get(x, y).getCharacterId()) : null; }
 
     public Character getCharacter(Vector2D characterPosition) {
         return getCharacter(characterPosition.getX(), characterPosition.getY()); }
@@ -101,4 +103,7 @@ public class Room {
 
     public void addCharacter(Character character) { characters.put(character.getCharacterId(), character); }
 
+    public Map<UUID, Vector2D> getCharacterPositions() {
+        return characterPositions;
+    }
 }

@@ -1,29 +1,31 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.TileSurface;
-import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.shared.enums.TileSurface;
+import io.github.kowals14.dungeonsim.shared.enums.TileType;
+
+import java.util.UUID;
 
 public class Tile {
-    private Character character;
+    private UUID characterId;
     private TileSurface surface;
     private TileType type;
 
     public Tile(TileType type, TileSurface surface) {
         this.type = type;
         this.surface = surface;
-        this.character = null;
+        this.characterId = null;
     }
 
-    public Character getCharacter() {
-        return character;
+    public UUID getCharacterId() {
+        return characterId;
     }
 
-    public void setCharacter(Character character) {
-        if(character == null) {
+    public void setCharacter(UUID characterId) {
+        if(characterId == null) {
             type = TileType.EMPTY;
         }
         else {
-            this.character = character;
+            this.characterId = characterId;
             type = TileType.CHARACTER;
         }
     }

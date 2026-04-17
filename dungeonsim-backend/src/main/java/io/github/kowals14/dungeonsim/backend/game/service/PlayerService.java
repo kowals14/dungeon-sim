@@ -1,6 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.WeaponType;
+import io.github.kowals14.dungeonsim.shared.enums.WeaponType;
 import io.github.kowals14.dungeonsim.backend.game.model.Player;
 import io.github.kowals14.dungeonsim.backend.game.model.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;

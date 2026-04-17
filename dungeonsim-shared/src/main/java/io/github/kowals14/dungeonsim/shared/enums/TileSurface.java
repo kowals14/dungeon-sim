@@ -1,4 +1,4 @@
-package io.github.kowals14.dungeonsim.backend.game.enums;
+package io.github.kowals14.dungeonsim.shared.enums;
 
 public enum TileSurface {
     NORMAL,

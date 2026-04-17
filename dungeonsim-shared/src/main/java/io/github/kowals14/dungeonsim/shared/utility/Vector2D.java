@@ -1,4 +1,4 @@
-package io.github.kowals14.dungeonsim.backend.game.utility;
+package io.github.kowals14.dungeonsim.shared.utility;
 
 public class Vector2D {
     private final int x;

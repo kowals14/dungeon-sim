@@ -1,0 +1,74 @@
+package io.github.kowals14.dungeonsim.shared.utility;
+
+public class Matrix<T> {
+    private final int width;
+    private final int height;
+
+    private Object[][] matrix;
+
+    public Matrix(int width, int height) {
+        this.width = width;
+        this.height = height;
+        matrix = new Object[width][height];
+    }
+
+    public Matrix(int width, int height, T[][] matrix) {
+        this.width = width;
+        this.height = height;
+        this.matrix = matrix;
+    }
+
+    public T get(int x, int y) {
+        assert (x >= 0 && x < width && y >= 0 && y < height);
+        return (T) matrix[x][y];
+    }
+
+    public void set(int x, int y, T obj) {
+        assert (x >= 0 && x < width && y >= 0 && y < height);
+        matrix[x][y] = obj;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public T[][] getMatrix() {
+        return (T[][]) matrix;
+    }
+
+    public void setMatrix(T[][] matrix) {
+        this.matrix = matrix;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        stringBuilder.append("{");
+        for (int i = 0; i < width; i++) {
+            stringBuilder.append("\n\t{ ");
+            for (int j = 0; j < height; j++) {
+
+                if(matrix[i][j] == null) {
+                    stringBuilder.append("null");
+                }
+                else {
+                    stringBuilder.append(matrix[i][j].toString());
+                }
+
+                if (j != height - 1) {
+                    stringBuilder.append(", ");
+                }
+            }
+            stringBuilder.append(" }");
+        }
+        stringBuilder.append("\n}");
+
+        return stringBuilder.toString();
+    }
+}
+

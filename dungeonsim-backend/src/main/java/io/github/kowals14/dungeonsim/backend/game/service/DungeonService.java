@@ -1,11 +1,13 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
+import io.github.kowals14.dungeonsim.backend.game.mapper.DungeonStateMapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.model.Player;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
-import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
+import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -20,13 +22,15 @@ public class DungeonService {
     private PlayerService playerService;
     private CharacterService characterService;
     private RoundService roundService;
+    private final DungeonStateMapper dungeonStateMapper;
 
     public DungeonService(
             PlayerService playerService,
             CharacterService characterService,
-            RoundService roundService
+            RoundService roundService, DungeonStateMapper dungeonStateMapper
     ) {
-        this.testDungeonMap = new HashMap<UUID, Dungeon>();;
+        this.dungeonStateMapper = dungeonStateMapper;
+        this.testDungeonMap = new HashMap<UUID, Dungeon>();
         this.playerService = playerService;
         this.characterService = characterService;
         this.roundService = roundService;
@@ -77,5 +81,7 @@ public class DungeonService {
         return testDungeonMap.get(dungeonId);
     }
 
-
+    public DungeonStateDTO getDungeonState(UUID dungeonId) {
+        return dungeonStateMapper.toDungeonStateDTO(getDungeon(dungeonId));
+    }
 }

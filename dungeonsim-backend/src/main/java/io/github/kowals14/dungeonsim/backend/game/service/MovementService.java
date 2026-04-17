@@ -1,12 +1,12 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.MovementResult;
-import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.shared.enums.TileType;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.utility.GridUtils;
-import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -26,7 +26,7 @@ public class MovementService {
 
         if(result.equals(MovementResult.SUCCESS)) {
             actorTile.setCharacter(null);
-            targetTile.setCharacter(actor);
+            targetTile.setCharacter(actor.getCharacterId());
             room.setCharacterPosition(actor, targetPosition);
             System.out.println("Moved " + actor + " from " + actorPosition +
                     " to " + targetPosition + ".");

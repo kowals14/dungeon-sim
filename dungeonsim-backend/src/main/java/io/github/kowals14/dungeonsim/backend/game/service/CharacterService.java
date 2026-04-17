@@ -3,15 +3,13 @@ package io.github.kowals14.dungeonsim.backend.game.service;
 import io.github.kowals14.dungeonsim.backend.game.enums.AttackResult;
 import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
 import io.github.kowals14.dungeonsim.backend.game.enums.MovementResult;
-import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.shared.enums.TileType;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Player;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
-import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
-
-import java.util.UUID;
 
 
 @Service
@@ -39,7 +37,7 @@ public class CharacterService {
             case "move":
                 if(!movementService.move(room, actor, targetPosition).equals(MovementResult.SUCCESS)) {
                     return CommandResult.COMMAND_FAILED;
-                };
+                }
                 break;
             default:
                 return CommandResult.COMMAND_FAILED;
@@ -60,7 +58,7 @@ public class CharacterService {
         if (tile.getType().equals(TileType.EMPTY)) {
             room.addCharacter(character);
             room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
-            tile.setCharacter(character);
+            tile.setCharacter(character.getCharacterId());
             System.out.println("Spawned " + player);
         }
     }
@@ -76,7 +74,7 @@ public class CharacterService {
         if (tile.getType().equals(TileType.EMPTY)) {
             room.addCharacter(character);
             room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
-            tile.setCharacter(character);
+            tile.setCharacter(character.getCharacterId());
             System.out.println("Spawned " + character);
         }
     }
