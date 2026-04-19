@@ -6,6 +6,7 @@ import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.utility.GridUtils;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
@@ -14,6 +15,11 @@ import io.github.kowals14.dungeonsim.backend.game.model.Character;
 public class CombatService {
     private final Dice D20 = new Dice(20);
     private final GridUtils gridUtils = new GridUtils();
+    private final RoundService roundService;
+
+    public CombatService(RoundService roundService) {
+        this.roundService = roundService;
+    }
 
     public AttackResult attack(
             Room room,
@@ -45,7 +51,7 @@ public class CombatService {
                 System.out.println(actor.getName() + " missed " + target.getName() + ".");
             }
 
-            statusCheck(target);
+            statusCheck(target, room);
         }
 
         return result;
@@ -94,13 +100,17 @@ public class CombatService {
         return Math.max(dx, dy) <= weapon.getRange();
     }
 
-    private void statusCheck(Character character) {
+    private void statusCheck(Character character, Room room) {
         if(character.getStats().getHealth() <= 0 && character.getStatus() == CharacterStatus.ALIVE) {
             character.setStatus(CharacterStatus.DEAD);
+            if(character.getType().equals(CharacterType.PC)) { room.setPlayerCount(room.getPlayerCount() - 1); }
+            else { room.setNpcCount(room.getNpcCount() - 1); }
             System.out.println(character + " is now dead.");
         }
         else if(character.getStats().getHealth() > 0 && character.getStatus() == CharacterStatus.DEAD) {
                 character.setStatus(CharacterStatus.ALIVE);
+                if(character.getType().equals(CharacterType.PC)) { room.setPlayerCount(room.getPlayerCount() + 1); }
+                else { room.setNpcCount(room.getNpcCount() + 1); }
                 System.out.println(character + " has been revived.");
         }
     }

@@ -1,12 +1,14 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
+import io.github.kowals14.dungeonsim.backend.game.enums.WinnerResult;
 import io.github.kowals14.dungeonsim.backend.game.mapper.DungeonStateMapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.model.Player;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
@@ -46,7 +48,7 @@ public class DungeonService {
 
         System.out.println("Added " + dungeon);
 
-        Character npc = new Character("NPC", UUID.fromString("aad90bde-8b39-46ec-9708-62f900aed77b"));
+        Character npc = new Character("NPC", UUID.fromString("aad90bde-8b39-46ec-9708-62f900aed77b"), CharacterType.NPC);
 
         characterService.spawnCharacter(dungeon.getCurrentRoom(), npc,0, 0);
         characterService.spawnPlayer(dungeon.getCurrentRoom(), player, 2, 0);
@@ -65,14 +67,15 @@ public class DungeonService {
         Character actor = room.getCharacter(actorId);
         Vector2D targetPosition = new Vector2D(targetX, targetY);
 
-        if(roundService.validateTurn(room, actor)) {
+        if(roundService.validateTurn(room.getRound(), actor)) {
             if(characterService.commandCharacter(room, actor, targetPosition, command)
                             .equals(CommandResult.COMMAND_FAILED)) {
                 System.out.println("Command failed, retry.");
             }
             else {
-                System.out.println("Command succeeded, next turn.");
-                roundService.nextTurn(room);
+                System.out.println("Command succeeded.");
+                roundService.hasWinner(room);
+                room.getRound().nextTurn();
             }
         }
     }

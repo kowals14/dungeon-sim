@@ -59,6 +59,7 @@ public class CharacterService {
             room.addCharacter(character);
             room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
             tile.setCharacter(character.getCharacterId());
+            room.setPlayerCount(room.getPlayerCount() + 1);
             System.out.println("Spawned " + player);
         }
     }
@@ -75,6 +76,7 @@ public class CharacterService {
             room.addCharacter(character);
             room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
             tile.setCharacter(character.getCharacterId());
+            room.setNpcCount(room.getNpcCount() + 1);
             System.out.println("Spawned " + character);
         }
     }

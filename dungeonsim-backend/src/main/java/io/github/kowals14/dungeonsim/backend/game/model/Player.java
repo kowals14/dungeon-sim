@@ -1,5 +1,7 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
+import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
+
 import java.util.UUID;
 
 public class Player {
@@ -15,11 +17,11 @@ public class Player {
     }
 
     public void createCharacter(String name) {
-        character = new Character(name);
+        character = new Character(name, CharacterType.PC);
     }
 
     public void createCharacter(String name, UUID uuid) {
-        character = new Character(name, uuid);
+        character = new Character(name, uuid, CharacterType.PC);
     }
 
     public UUID getPlayerId() {

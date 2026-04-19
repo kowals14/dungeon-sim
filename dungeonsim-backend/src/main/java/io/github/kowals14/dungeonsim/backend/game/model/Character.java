@@ -1,21 +1,20 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 
 import java.util.UUID;
 
 public class Character {
-    private UUID characterId;
-    private String name;
+    private final UUID characterId;
+    private final String name;
     private StatBlock stats;
-
-
+    private final CharacterType type;
     private Weapon weapon;
-
-
     private CharacterStatus status;
 
-    public Character(String name) {
+    public Character(String name, CharacterType type) {
+        this.type = type;
         this.characterId = UUID.randomUUID();
         this.name = name;
         this.stats = new StatBlock(5, 5, 5, 5);
@@ -23,9 +22,10 @@ public class Character {
         this.status = CharacterStatus.ALIVE;
     }
 
-    public Character(String name, UUID uuid) {
+    public Character(String name, UUID uuid, CharacterType type) {
         this.characterId = uuid;
         this.name = name;
+        this.type = type;
         this.stats = new StatBlock(5, 5, 5, 5);
         this.weapon = new Weapon();
         this.status = CharacterStatus.ALIVE;
@@ -57,6 +57,10 @@ public class Character {
 
     public void setWeapon(Weapon weapon) {
         this.weapon = weapon;
+    }
+
+    public CharacterType getType() {
+        return type;
     }
 
     @Override

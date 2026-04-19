@@ -15,9 +15,11 @@ public class Room {
     private List<Room> connectedRooms;
     private Map<UUID, Character> characters;
     private Map<UUID, Vector2D> characterPositions;
+    private int npcCount;
+    private int playerCount;
     private Round round;
 
-    Tile[][] testTileMap = {
+    private final Tile[][] testTileMap = {
         {
                 new Tile(TileType.EMPTY, TileSurface.NORMAL),
                 new Tile(TileType.EMPTY, TileSurface.NORMAL),
@@ -49,6 +51,8 @@ public class Room {
         connectedRooms      = new ArrayList<Room>();
         characters          = new HashMap<UUID, Character>();
         characterPositions  = new HashMap<UUID, Vector2D>();
+        npcCount = 0;
+        playerCount = 0;
         tiles = new Matrix<Tile>(4, 4, testTileMap );
         round = new Round();
     }
@@ -105,5 +109,21 @@ public class Room {
 
     public Map<UUID, Vector2D> getCharacterPositions() {
         return characterPositions;
+    }
+
+    public int getNpcCount() {
+        return npcCount;
+    }
+
+    public void setNpcCount(int npcCount) {
+        this.npcCount = npcCount;
+    }
+
+    public int getPlayerCount() {
+        return playerCount;
+    }
+
+    public void setPlayerCount(int playerCount) {
+        this.playerCount = playerCount;
     }
 }
