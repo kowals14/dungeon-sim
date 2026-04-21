@@ -6,18 +6,18 @@ import io.github.kowals14.dungeonsim.shared.enums.TileType;
 import java.util.UUID;
 
 public class Tile {
-    private UUID characterId;
+    private UUID actorId;
     private TileSurface surface;
     private TileType type;
 
     public Tile(TileType type, TileSurface surface) {
         this.type = type;
         this.surface = surface;
-        this.characterId = null;
+        this.actorId = null;
     }
 
-    public UUID getCharacterId() {
-        return characterId;
+    public UUID getActorId() {
+        return actorId;
     }
 
     public void setCharacter(UUID characterId) {
@@ -25,7 +25,7 @@ public class Tile {
             type = TileType.EMPTY;
         }
         else {
-            this.characterId = characterId;
+            this.actorId = characterId;
             type = TileType.CHARACTER;
         }
     }

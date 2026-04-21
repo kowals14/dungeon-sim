@@ -4,11 +4,11 @@ import io.github.kowals14.dungeonsim.shared.enums.WeaponType;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
 
 public class Weapon {
+    //TODO: Later add a UUID
     private final String name;
     private final Dice hitDie;
     private final Dice dmgDie;
     private final WeaponType type;
-
     private final int range;
 
     public Weapon(String name, Dice hitDie, Dice dmgDie, WeaponType type, int range) {

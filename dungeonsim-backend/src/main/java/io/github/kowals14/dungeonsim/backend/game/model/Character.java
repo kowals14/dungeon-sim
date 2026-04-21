@@ -6,24 +6,15 @@ import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import java.util.UUID;
 
 public class Character {
-    private final UUID characterId;
+    private final UUID uuid;
     private final String name;
     private StatBlock stats;
     private final CharacterType type;
     private Weapon weapon;
     private CharacterStatus status;
 
-    public Character(String name, CharacterType type) {
-        this.type = type;
-        this.characterId = UUID.randomUUID();
-        this.name = name;
-        this.stats = new StatBlock(5, 5, 5, 5);
-        this.weapon = new Weapon();
-        this.status = CharacterStatus.ALIVE;
-    }
-
     public Character(String name, UUID uuid, CharacterType type) {
-        this.characterId = uuid;
+        this.uuid = uuid;
         this.name = name;
         this.type = type;
         this.stats = new StatBlock(5, 5, 5, 5);
@@ -31,8 +22,8 @@ public class Character {
         this.status = CharacterStatus.ALIVE;
     }
 
-    public UUID getCharacterId() {
-        return characterId;
+    public UUID getUuid() {
+        return uuid;
     }
 
     public String getName() {
@@ -65,6 +56,6 @@ public class Character {
 
     @Override
     public String toString() {
-        return name + " (characterId: " + characterId + ")";
+        return name + " (characterId: " + uuid + ")";
     }
 }

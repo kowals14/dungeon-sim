@@ -1,7 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
-import io.github.kowals14.dungeonsim.backend.game.enums.WinnerResult;
 import io.github.kowals14.dungeonsim.backend.game.mapper.DungeonStateMapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Dungeon;
@@ -41,7 +40,7 @@ public class DungeonService {
     // TODO: CONNECT DUNGEON SERVICE TO REPO TO PULL FROM DB LATER, THIS IS ONLY FOR TESTING
     public void createDungeon(UUID playerId) {
         Dungeon dungeon = new Dungeon(UUID.fromString("bc707ff9-b358-42e8-9b33-e617c521f658"));
-        testDungeonMap.put(dungeon.getDungeonId(), dungeon);
+        testDungeonMap.put(dungeon.getUuid(), dungeon);
 
         Player player = playerService.getPlayer(playerId);
         dungeon.addPlayer(player);

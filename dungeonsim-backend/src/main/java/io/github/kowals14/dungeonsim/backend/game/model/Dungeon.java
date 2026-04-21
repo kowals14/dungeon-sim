@@ -5,13 +5,13 @@ import java.util.List;
 import java.util.UUID;
 
 public class Dungeon {
-    private final UUID dungeonId;
+    private final UUID uuid;
     private List<Player> players;
     private List<Room> rooms;
     private Room currentRoom;
 
     public Dungeon() {
-        dungeonId   = UUID.randomUUID();
+        uuid = UUID.randomUUID();
         players     = new ArrayList<Player>();
         rooms       = new ArrayList<Room>();
         rooms.add(new Room());
@@ -19,7 +19,7 @@ public class Dungeon {
     }
 
     public Dungeon(UUID uuid) {
-        dungeonId   = uuid;
+        this.uuid = uuid;
         players     = new ArrayList<Player>();
         rooms       = new ArrayList<Room>();
         rooms.add(new Room());
@@ -32,8 +32,8 @@ public class Dungeon {
         }
     }
 
-    public UUID getDungeonId() {
-        return dungeonId;
+    public UUID getUuid() {
+        return uuid;
     }
 
     public Room getCurrentRoom() {
@@ -42,6 +42,6 @@ public class Dungeon {
 
     @Override
     public String toString() {
-        return "Dungeon (dungeonId: " + dungeonId + ") Players: " + players.size() + " Rooms: " + rooms.size();
+        return "Dungeon (dungeonId: " + uuid + ") Players: " + players.size() + " Rooms: " + rooms.size();
     }
 }

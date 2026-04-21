@@ -1,12 +1,10 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.WinnerResult;
-import io.github.kowals14.dungeonsim.backend.game.model.Player;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Round;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -17,7 +15,7 @@ public class RoundService {
     public boolean validateTurn(Round round, Character actor) {
 
         if(!round.isOver()) {
-            UUID actorId = actor.getCharacterId();
+            UUID actorId = actor.getUuid();
 
             if(round.getCurrentTurn() != actorId) {
                 System.out.println("Invalid turn for actorId: " + actorId + ", current turn is actorId: "

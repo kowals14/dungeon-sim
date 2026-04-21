@@ -35,8 +35,8 @@ public class CombatServiceTest
         Room room = new Room();
         room.addCharacter(actor);
         room.addCharacter(target);
-        room.setCharacterPosition(actor.getCharacterId(), new Vector2D(ax, ay));
-        room.setCharacterPosition(target.getCharacterId(), new Vector2D(tx, ty));
+        room.setCharacterPosition(actor.getUuid(), new Vector2D(ax, ay));
+        room.setCharacterPosition(target.getUuid(), new Vector2D(tx, ty));
 
         assertEquals(expected, combatService.attack(room, actor, new Vector2D(tx, ty)));
     }

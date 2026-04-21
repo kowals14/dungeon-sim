@@ -7,6 +7,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class TileMapper {
     public TileDTO toTileDTO(Tile tile) {
-        return new TileDTO(tile.getCharacterId(), tile.getSurface(), tile.getType());
+        return new TileDTO(tile.getActorId(), tile.getSurface(), tile.getType());
     }
 }

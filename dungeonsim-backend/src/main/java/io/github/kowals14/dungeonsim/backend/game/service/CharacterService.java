@@ -57,8 +57,8 @@ public class CharacterService {
 
         if (tile.getType().equals(TileType.EMPTY)) {
             room.addCharacter(character);
-            room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
-            tile.setCharacter(character.getCharacterId());
+            room.setCharacterPosition(character.getUuid(), new Vector2D(targetX, targetY));
+            tile.setCharacter(character.getUuid());
             room.setPlayerCount(room.getPlayerCount() + 1);
             System.out.println("Spawned " + player);
         }
@@ -74,8 +74,8 @@ public class CharacterService {
 
         if (tile.getType().equals(TileType.EMPTY)) {
             room.addCharacter(character);
-            room.setCharacterPosition(character.getCharacterId(), new Vector2D(targetX, targetY));
-            tile.setCharacter(character.getCharacterId());
+            room.setCharacterPosition(character.getUuid(), new Vector2D(targetX, targetY));
+            tile.setCharacter(character.getUuid());
             room.setNpcCount(room.getNpcCount() + 1);
             System.out.println("Spawned " + character);
         }

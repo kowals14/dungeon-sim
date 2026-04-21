@@ -28,7 +28,7 @@ public class MovementServiceTest
 
         Room room = new Room();
         room.addCharacter(actor);
-        room.setCharacterPosition(actor.getCharacterId(), new Vector2D(ax, ay));
+        room.setCharacterPosition(actor.getUuid(), new Vector2D(ax, ay));
 
         assertEquals(expected, movementService.move(room, actor, new Vector2D(tx, ty)));
     }

@@ -2,6 +2,7 @@ package io.github.kowals14.dungeonsim.backend.game.controller;
 
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.service.DungeonService;
+import io.github.kowals14.dungeonsim.backend.game.service.PlayerService;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,9 +13,11 @@ import java.util.UUID;
 public class GameController {
 
     private final DungeonService dungeonService;
+    private final PlayerService playerService;
 
-    public GameController(DungeonService dungeonService) {
+    public GameController(DungeonService dungeonService, PlayerService playerService) {
         this.dungeonService = dungeonService;
+        this.playerService = playerService;
     }
 
     @GetMapping("/room")
@@ -58,5 +61,10 @@ public class GameController {
     @GetMapping("/dungeon/state")
     public DungeonStateDTO getDungeonState(@RequestParam UUID dungeonId) {
         return dungeonService.getDungeonState(dungeonId);
+    }
+
+    @PostMapping("/player/create")
+    public void createPlayer(@RequestParam String name) {
+        playerService.createPlayer(name);
     }
 }

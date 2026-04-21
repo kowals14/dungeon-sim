@@ -26,7 +26,7 @@ public class MovementService {
 
         if(result.equals(MovementResult.SUCCESS)) {
             actorTile.setCharacter(null);
-            targetTile.setCharacter(actor.getCharacterId());
+            targetTile.setCharacter(actor.getUuid());
             room.setCharacterPosition(actor, targetPosition);
             System.out.println("Moved " + actor + " from " + actorPosition +
                     " to " + targetPosition + ".");

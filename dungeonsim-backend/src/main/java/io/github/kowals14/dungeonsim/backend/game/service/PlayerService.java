@@ -1,5 +1,15 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.CharacterEntity;
+import io.github.kowals14.dungeonsim.backend.game.entity.PlayerCharacterEntity;
+import io.github.kowals14.dungeonsim.backend.game.entity.PlayerEntity;
+import io.github.kowals14.dungeonsim.backend.game.mapper.PlayerMapper;
+import io.github.kowals14.dungeonsim.backend.game.mapper.WeaponMapper;
+import io.github.kowals14.dungeonsim.backend.game.model.Character;
+import io.github.kowals14.dungeonsim.backend.game.model.StatBlock;
+import io.github.kowals14.dungeonsim.backend.game.repository.PlayerRepository;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import io.github.kowals14.dungeonsim.shared.enums.WeaponType;
 import io.github.kowals14.dungeonsim.backend.game.model.Player;
 import io.github.kowals14.dungeonsim.backend.game.model.Weapon;
@@ -14,18 +24,29 @@ import java.util.UUID;
 public class PlayerService {
 
     private Map<UUID, Player> testPlayerMap;
+    private final PlayerRepository playerRepository;
+    private final PlayerMapper playerMapper;
+    private final WeaponMapper weaponMapper;
 
-    public PlayerService() {
-        testPlayerMap  = new HashMap<UUID, Player>();
+    public PlayerService(PlayerRepository playerRepository, PlayerMapper playerMapper, WeaponMapper weaponMapper) {
+        this.playerRepository = playerRepository;
+        this.playerMapper = playerMapper;
+        this.weaponMapper = weaponMapper;
+    }
 
-        // TODO: GET RID OF THIS AND CONNECT TO REPO, THESE VALUES ARE MEANT ONLY FOR TESTING
-        Player player = new Player(UUID.fromString("9a898009-ab15-4bae-98de-070bd43de221"));
-        player.createCharacter("Bob", UUID.fromString("9287e03d-aca4-49bc-92ef-cdb8f82266ba"));
+    //TODO: Currently trying to create more than one player throws an error due to making a duplicate "Sword" object,
+    // generate a UUID for weapons instead or consider retrieving them from an existing pool of weapons stored in DB
+    public void createPlayer(String name) {
+        PlayerCharacterEntity playerCharacterEntity = new PlayerCharacterEntity();
+        playerCharacterEntity.setName(name);
+        playerCharacterEntity.setType(CharacterType.PC);
+        playerCharacterEntity.setWeapon(weaponMapper.toWeaponEntity(new Weapon()));
+        playerCharacterEntity.setStatBlock(new StatBlock(5, 5 ,5, 5));
+        playerCharacterEntity.setStatus(CharacterStatus.ALIVE);
 
-        player.getCharacter().setWeapon(
-                new Weapon("Bow", new Dice(20), new Dice(6), WeaponType.RANGED, 2));
-        testPlayerMap.put(player.getPlayerId(), player);
-        System.out.println("Added " + player);
+        PlayerEntity playerEntity = new PlayerEntity(playerCharacterEntity);
+
+        playerRepository.save(playerEntity);
     }
 
     public Player getPlayer(UUID playerId) {
