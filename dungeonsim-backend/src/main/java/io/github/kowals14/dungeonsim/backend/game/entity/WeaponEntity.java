@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Value;
 @Entity
 @Table(name = "weapon")
 public class WeaponEntity {
-    //TODO: Later add a UUID
     @Id
     @Column(name = "weapon_name")
     private String name;
@@ -20,6 +19,14 @@ public class WeaponEntity {
     private WeaponType type;
 
     private int range;
+
+    public WeaponEntity() {
+        this.name = "Fists";
+        this.hitDieSides = 1;
+        this.dmgDieSides = 1;
+        this.type = WeaponType.UNARMED;
+        this.range = 1;
+    }
 
     public WeaponEntity(String name, int hitDieSides, int dmgDieSides, WeaponType type, int range) {
         this.name = name;

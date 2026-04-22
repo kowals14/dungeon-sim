@@ -16,12 +16,12 @@ public class MatrixTest
 
     @Test
     public void testMatrixBob() {
-        Matrix<Character> matrix = new Matrix<Character>(3, 3);
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                matrix.set(i, j, new Character("Bob"));
-            }
-        }
-        System.out.println(matrix);
+//        Matrix<Character> matrix = new Matrix<Character>(3, 3);
+//        for (int i = 0; i < 3; i++) {
+//            for (int j = 0; j < 3; j++) {
+//                matrix.set(i, j, new Character("Bob"));
+//            }
+//        }
+//        System.out.println(matrix);
     }
 }

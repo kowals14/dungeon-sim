@@ -15,4 +15,14 @@ public class WeaponMapper {
                 weapon.getRange()
         );
     }
+
+    public Weapon toWeaponModel(WeaponEntity weaponEntity) {
+        return new Weapon(
+                weaponEntity.getName(),
+                weaponEntity.getHitDieSides(),
+                weaponEntity.getDmgDieSides(),
+                weaponEntity.getType(),
+                weaponEntity.getRange()
+        );
+    }
 }

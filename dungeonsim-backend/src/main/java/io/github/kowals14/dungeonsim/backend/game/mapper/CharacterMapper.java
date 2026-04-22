@@ -39,7 +39,6 @@ public class CharacterMapper {
                 character.getUuid(),
                 character.getName(),
                 character.getStats(),
-                character.getType(),
                 weaponMapper.toWeaponEntity(character.getWeapon()),
                 character.getStatus()
         );
@@ -50,9 +49,19 @@ public class CharacterMapper {
                 character.getUuid(),
                 character.getName(),
                 character.getStats(),
-                character.getType(),
                 weaponMapper.toWeaponEntity(character.getWeapon()),
                 character.getStatus()
+        );
+    }
+
+    public Character toCharacterModel(CharacterEntity characterEntity) {
+        return new Character(
+                characterEntity.getUuid(),
+                characterEntity.getName(),
+                characterEntity.getStatBlock(),
+                characterEntity.getType(),
+                weaponMapper.toWeaponModel(characterEntity.getWeapon()),
+                characterEntity.getStatus()
         );
     }
 }

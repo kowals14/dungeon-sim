@@ -1,6 +1,5 @@
 package io.github.kowals14.dungeonsim.backend.game.entity;
 
-import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.StatBlock;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
@@ -17,7 +16,6 @@ public class CharacterEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "character_id")
     private UUID uuid;
-
 
     private String name;
 
@@ -36,8 +34,29 @@ public class CharacterEntity {
 
     public CharacterEntity() {}
 
-    public CharacterEntity(UUID uuid, String name, StatBlock statBlock, CharacterType type, WeaponEntity weapon, CharacterStatus status) {
+    public CharacterEntity(
+            UUID uuid,
+            String name,
+            StatBlock statBlock,
+            CharacterType type,
+            WeaponEntity weapon,
+            CharacterStatus status
+    ) {
         this.uuid = uuid;
+        this.name = name;
+        this.statBlock = statBlock;
+        this.type = type;
+        this.weapon = weapon;
+        this.status = status;
+    }
+
+    public CharacterEntity(
+            String name,
+            StatBlock statBlock,
+            CharacterType type,
+            WeaponEntity weapon,
+            CharacterStatus status
+    ) {
         this.name = name;
         this.statBlock = statBlock;
         this.type = type;

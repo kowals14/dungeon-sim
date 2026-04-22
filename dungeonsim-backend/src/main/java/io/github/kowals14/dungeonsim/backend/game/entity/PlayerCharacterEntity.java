@@ -11,8 +11,23 @@ import java.util.UUID;
 @Entity
 @DiscriminatorValue("PC")
 public class PlayerCharacterEntity extends CharacterEntity {
-    public PlayerCharacterEntity(UUID uuid, String name, StatBlock statBlock, CharacterType type, WeaponEntity weapon, CharacterStatus status) {
-        super(uuid, name, statBlock, type, weapon, status);
+    public PlayerCharacterEntity(
+            UUID uuid,
+            String name,
+            StatBlock statBlock,
+            WeaponEntity weapon,
+            CharacterStatus status
+    ) {
+        super(uuid, name, statBlock, CharacterType.PC, weapon, status);
+    }
+
+    public PlayerCharacterEntity(
+            String name,
+            StatBlock statBlock,
+            WeaponEntity weapon,
+            CharacterStatus status
+    ) {
+        super(name, statBlock, CharacterType.PC, weapon, status);
     }
 
     public PlayerCharacterEntity() {}

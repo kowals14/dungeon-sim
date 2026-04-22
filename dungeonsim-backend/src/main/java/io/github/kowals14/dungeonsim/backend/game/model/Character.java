@@ -13,13 +13,13 @@ public class Character {
     private Weapon weapon;
     private CharacterStatus status;
 
-    public Character(String name, UUID uuid, CharacterType type) {
+    public Character(UUID uuid, String name, StatBlock stats, CharacterType type, Weapon weapon, CharacterStatus status) {
         this.uuid = uuid;
         this.name = name;
+        this.stats = stats;
         this.type = type;
-        this.stats = new StatBlock(5, 5, 5, 5);
-        this.weapon = new Weapon();
-        this.status = CharacterStatus.ALIVE;
+        this.weapon = weapon;
+        this.status = status;
     }
 
     public UUID getUuid() {

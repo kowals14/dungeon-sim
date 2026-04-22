@@ -13,10 +13,6 @@ public class Player {
         this.character = character;
     }
 
-    public void createCharacter(String name, UUID uuid) {
-        character = new Character(name, uuid, CharacterType.PC);
-    }
-
     public UUID getUuid() {
         return uuid;
     }
