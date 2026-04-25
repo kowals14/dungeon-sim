@@ -2,7 +2,6 @@ package io.github.kowals14.dungeonsim.backend.game.entity;
 
 import io.github.kowals14.dungeonsim.shared.enums.WeaponType;
 import jakarta.persistence.*;
-import org.springframework.beans.factory.annotation.Value;
 
 @Entity
 @Table(name = "weapon")
@@ -28,7 +27,13 @@ public class WeaponEntity {
         this.range = 1;
     }
 
-    public WeaponEntity(String name, int hitDieSides, int dmgDieSides, WeaponType type, int range) {
+    public WeaponEntity(
+            String name,
+            int hitDieSides,
+            int dmgDieSides,
+            WeaponType type,
+            int range
+    ) {
         this.name = name;
         this.hitDieSides = hitDieSides;
         this.dmgDieSides = dmgDieSides;
@@ -36,43 +41,23 @@ public class WeaponEntity {
         this.range = range;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    public void setName(String name) { this.name = name; }
 
-    public int getHitDieSides() {
-        return hitDieSides;
-    }
+    public int getHitDieSides() { return hitDieSides; }
 
-    public void setHitDieSides(int hitDieSides) {
-        this.hitDieSides = hitDieSides;
-    }
+    public void setHitDieSides(int hitDieSides) { this.hitDieSides = hitDieSides; }
 
-    public int getDmgDieSides() {
-        return dmgDieSides;
-    }
+    public int getDmgDieSides() { return dmgDieSides; }
 
-    public void setDmgDieSides(int dmgDieSides) {
-        this.dmgDieSides = dmgDieSides;
-    }
+    public void setDmgDieSides(int dmgDieSides) { this.dmgDieSides = dmgDieSides; }
 
-    public WeaponType getType() {
-        return type;
-    }
+    public WeaponType getType() { return type; }
 
-    public void setType(WeaponType type) {
-        this.type = type;
-    }
+    public void setType(WeaponType type) { this.type = type; }
 
-    public int getRange() {
-        return range;
-    }
+    public int getRange() { return range; }
 
-    public void setRange(int range) {
-        this.range = range;
-    }
+    public void setRange(int range) { this.range = range; }
 }

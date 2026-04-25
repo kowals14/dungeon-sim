@@ -7,6 +7,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class RoundMapper {
     public RoundDTO toRoundDTO(Round round) {
-        return new RoundDTO(round.getTurnOrder(), round.getRoundCount(), round.getCurrentTurn());
+        return new RoundDTO(
+                round.getTurnOrder(),
+                round.getRoundCount(),
+                round.getCurrentTurn()
+        );
     }
 }

@@ -8,11 +8,13 @@ import org.springframework.stereotype.Component;
 public class WeaponMapper {
     public WeaponEntity toWeaponEntity(Weapon weapon) {
         return new WeaponEntity(
-                weapon.getName(),
-                weapon.getHitDie().getSides(),
-                weapon.getDmgDie().getSides(),
-                weapon.getType(),
-                weapon.getRange()
+                weapon.name(),
+                weapon.hitDie()
+                      .getSides(),
+                weapon.dmgDie()
+                      .getSides(),
+                weapon.type(),
+                weapon.range()
         );
     }
 

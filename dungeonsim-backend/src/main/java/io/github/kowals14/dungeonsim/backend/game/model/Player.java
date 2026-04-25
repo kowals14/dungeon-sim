@@ -1,24 +1,25 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
-import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
-
 import java.util.UUID;
 
 public class Player {
     private final UUID uuid;
-    private Character character;
+    private PlayerCharacter character;
 
-    public Player(UUID uuid, Character character) {
+    public Player(
+            UUID uuid,
+            PlayerCharacter character
+    ) {
         this.uuid = uuid;
         this.character = character;
     }
 
-    public UUID getUuid() {
-        return uuid;
-    }
+    public UUID getUuid() { return uuid; }
 
-    public Character getCharacter() {
-        return character;
+    public PlayerCharacter getCharacter() { return character; }
+
+    public void setCharacter(PlayerCharacter character) {
+        this.character = character;
     }
 
     @Override

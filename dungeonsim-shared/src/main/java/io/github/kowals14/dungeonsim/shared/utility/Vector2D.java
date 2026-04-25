@@ -1,42 +1,47 @@
 package io.github.kowals14.dungeonsim.shared.utility;
 
-public class Vector2D {
-    private final int x;
-    private final int y;
+public class Vector2D<T extends Number> {
+    private final T x;
+    private final T y;
 
-    public Vector2D(int x, int y) {
+    public Vector2D(
+            T x,
+            T y
+    ) {
         this.x = x;
         this.y = y;
     }
 
-    public Vector2D add(Vector2D other) {
-        return new Vector2D(x + other.x, y + other.y);
+    public Vector2D<Double> add(Vector2D<T> other) {
+        return new Vector2D<>(
+                x.doubleValue() + other.x.doubleValue(),
+                              y.doubleValue() + other.y.doubleValue()
+        );
     }
 
-    public Vector2D subtract(Vector2D other) {
-        return new Vector2D(x - other.x, y - other.y);
+    public Vector2D<Double> subtract(Vector2D<T> other) {
+        return new Vector2D<>(
+                x.doubleValue() - other.x.doubleValue(),
+                              y.doubleValue() - other.y.doubleValue()
+        );
     }
 
-    public Vector2D scale(int scalar) {
-        return new Vector2D(x * scalar, y * scalar);
+    public Vector2D<Double> scale(double scalar) {
+        return new Vector2D<>(x.doubleValue() * scalar, y.doubleValue() * scalar);
     }
 
-    public double distance(Vector2D other) {
-        int dx = x - other.x;
-        int dy = y - other.y;
+    public double distance(Vector2D<T> other) {
+        double dx = x.doubleValue() - other.x.doubleValue();
+        double dy = y.doubleValue() - other.y.doubleValue();
         return Math.sqrt(dx * dx + dy * dy);
     }
+
+    public T getX() { return x; }
+
+    public T getY() { return y; }
 
     @Override
     public String toString() {
         return "{" + x + ", " + y + "}";
-    }
-
-    public int getX() {
-        return x;
-    }
-
-    public int getY() {
-        return y;
     }
 }

@@ -20,14 +20,28 @@ public class RoomMapper {
         int width = tileMatrix.getWidth();
         int height = tileMatrix.getHeight();
 
-        Matrix<TileDTO> tileDTOMatrix = new Matrix<>(width, height);
+        Matrix<TileDTO> tileDTOMatrix = new Matrix<>(
+                width,
+                height
+        );
 
-        for(int i = 0; i < width; i++) {
-            for(int j = 0; j < height; j++) {
-                tileDTOMatrix.set(i, j, tileMapper.toTileDTO(tileMatrix.get(i, j)));
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                tileDTOMatrix.set(
+                        i,
+                        j,
+                        tileMapper.toTileDTO(tileMatrix.get(
+                                i,
+                                j
+                        ))
+                );
             }
         }
 
-        return new RoomDTO(room.getRoomId(), tileDTOMatrix,  room.getCharacterPositions());
+        return new RoomDTO(
+                room.getRoomId(),
+                tileDTOMatrix,
+                room.getCharacterPositions()
+        );
     }
 }

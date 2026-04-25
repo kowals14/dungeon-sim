@@ -1,7 +1,5 @@
 package io.github.kowals14.dungeonsim.backend.game.utility;
 
-import org.springframework.stereotype.Component;
-
 import java.util.Random;
 
 public class Dice {

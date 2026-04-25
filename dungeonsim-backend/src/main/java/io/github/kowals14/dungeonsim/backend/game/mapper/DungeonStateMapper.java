@@ -3,7 +3,6 @@ package io.github.kowals14.dungeonsim.backend.game.mapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
-import io.github.kowals14.dungeonsim.backend.game.service.DungeonService;
 import io.github.kowals14.dungeonsim.shared.dto.CharacterDTO;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
 import org.springframework.stereotype.Component;
@@ -30,17 +29,22 @@ public class DungeonStateMapper {
     }
 
     public DungeonStateDTO toDungeonStateDTO(Dungeon dungeon) {
-        if(dungeon == null) {
+        if (dungeon == null) {
             return null;
         }
 
         Room room = dungeon.getCurrentRoom();
         Set<CharacterDTO> characterDTOSet = new HashSet<>();
 
-        for(Map.Entry<UUID, Character> characterEntry : room.getCharacters().entrySet()) {
+        for (Map.Entry<UUID, Character> characterEntry : room.getCharacters()
+                                                             .entrySet()) {
             characterDTOSet.add(characterMapper.toCharacterDTO(characterEntry.getValue()));
         }
 
-        return new DungeonStateDTO(characterDTOSet, roomMapper.toRoomDTO(room), roundMapper.toRoundDTO(room.getRound()));
+        return new DungeonStateDTO(
+                characterDTOSet,
+                roomMapper.toRoomDTO(room),
+                roundMapper.toRoundDTO(room.getRound())
+        );
     }
 }

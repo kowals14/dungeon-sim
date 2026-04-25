@@ -7,6 +7,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class TestMapper {
     public TestDTO toTestDTO(TestModel testModel) {
-        return new TestDTO(testModel.getInstanceId(), testModel.getBody());
+        return new TestDTO(
+                testModel.getInstanceId(),
+                testModel.getBody()
+        );
     }
 }

@@ -3,7 +3,7 @@ package io.github.kowals14.dungeonsim.backend.game.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="test")
+@Table(name = "test")
 public class TestEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

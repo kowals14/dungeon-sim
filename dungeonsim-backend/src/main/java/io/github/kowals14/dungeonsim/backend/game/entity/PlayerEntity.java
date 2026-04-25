@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(name="player")
+@Table(name = "player")
 public class PlayerEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -13,11 +13,11 @@ public class PlayerEntity {
 
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "character_id", referencedColumnName = "character_id")
-    private PlayerCharacterEntity characterEntity;
+    private PlayerCharacterInstanceEntity characterEntity;
 
-    public PlayerEntity() {}
+    public PlayerEntity() { }
 
-    public PlayerEntity(PlayerCharacterEntity characterEntity) {
+    public PlayerEntity(PlayerCharacterInstanceEntity characterEntity) {
         this.characterEntity = characterEntity;
     }
 
@@ -29,11 +29,11 @@ public class PlayerEntity {
         this.uuid = uuid;
     }
 
-    public PlayerCharacterEntity getCharacterEntity() {
+    public PlayerCharacterInstanceEntity getCharacterEntity() {
         return characterEntity;
     }
 
-    public void setCharacterEntity(PlayerCharacterEntity characterEntity) {
+    public void setCharacterEntity(PlayerCharacterInstanceEntity characterEntity) {
         this.characterEntity = characterEntity;
     }
 }

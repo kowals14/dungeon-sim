@@ -16,14 +16,12 @@ public class GameController {
     private final DungeonService dungeonService;
     private final PlayerService playerService;
 
-    public GameController(DungeonService dungeonService, PlayerService playerService) {
+    public GameController(
+            DungeonService dungeonService,
+            PlayerService playerService
+    ) {
         this.dungeonService = dungeonService;
         this.playerService = playerService;
-    }
-
-    @GetMapping("/room")
-    public Room getRoom() {
-        return new Room();
     }
 
     @PostMapping("/character/command")
@@ -56,21 +54,30 @@ public class GameController {
     public String getRound(
             @RequestParam(required = true) UUID dungeonId
     ) {
-        return dungeonService.getDungeon(dungeonId).getCurrentRoom().getRound().toString();
+        return dungeonService.getDungeon(dungeonId)
+                             .getCurrentRoom()
+                             .getRound()
+                             .toString();
     }
 
     @GetMapping("/dungeon/state")
-    public DungeonStateDTO getDungeonState(@RequestParam UUID dungeonId) {
+    public DungeonStateDTO getDungeonState(
+            @RequestParam UUID dungeonId
+    ) {
         return dungeonService.getDungeonState(dungeonId);
     }
 
     @PostMapping("/player/create")
-    public void createPlayer(@RequestParam String name) {
+    public void createPlayer(
+            @RequestParam String name
+    ) {
         playerService.createPlayer(name);
     }
 
     @GetMapping("/player/get")
-    public PlayerDTO getPlayer(@RequestParam UUID uuid) {
+    public PlayerDTO getPlayer(
+            @RequestParam UUID uuid
+    ) {
         return playerService.getPlayerDTO(uuid);
     }
 }

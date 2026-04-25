@@ -11,14 +11,18 @@ public class TestService {
     private final TestRepository testRepository;
     private final TestMapper mapper;
 
-    public TestService(TestRepository testRepository, TestMapper mapper) {
+    public TestService(
+            TestRepository testRepository,
+            TestMapper mapper
+    ) {
         this.testRepository = testRepository;
         this.mapper = mapper;
     }
 
     public TestDTO getTest(Long id) {
         return mapper.toTestDTO(
-                new TestModel(testRepository.findById(id).get())
+                new TestModel(testRepository.findById(id)
+                                            .get())
         );
     }
 }

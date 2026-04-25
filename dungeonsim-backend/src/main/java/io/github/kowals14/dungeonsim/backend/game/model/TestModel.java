@@ -14,7 +14,7 @@ public class TestModel {
     }
 
     public TestModel(TestEntity testEntity) {
-        this.instanceId =  UUID.randomUUID();
+        this.instanceId = UUID.randomUUID();
         this.body = testEntity.getBody();
     }
 

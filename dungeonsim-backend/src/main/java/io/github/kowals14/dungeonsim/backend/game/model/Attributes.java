@@ -3,15 +3,20 @@ package io.github.kowals14.dungeonsim.backend.game.model;
 import jakarta.persistence.Embeddable;
 
 @Embeddable
-public class StatBlock {
+public class Attributes {
     private int health;
     private int strength;
     private int defense;
     private int speed;
 
-    public StatBlock() {}
+    public Attributes() { }
 
-    public StatBlock(int health, int strength, int defense, int speed) {
+    public Attributes(
+            int health,
+            int strength,
+            int defense,
+            int speed
+    ) {
         this.health = health;
         this.strength = strength;
         this.defense = defense;

@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(name="dungeon")
+@Table(name = "dungeon")
 public class DungeonEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
