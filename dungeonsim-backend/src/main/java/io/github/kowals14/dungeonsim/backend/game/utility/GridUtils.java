@@ -28,7 +28,7 @@ public class GridUtils {
         while (true) {
             if (x0 == x1 && y0 == y1) break;
 
-            Tile tile = room.getTile(x0, y0);
+            Tile tile = room.getTile(new Vector2D<Integer>(x0, y0));
             if (tile.getType()
                     .equals(TileType.OBSTACLE)) return true;
 

@@ -1,29 +1,49 @@
 package io.github.kowals14.dungeonsim.shared.utility;
 
 public class Matrix<T> {
-    private final int width;
-    private final int height;
+    private int width;
+    private int height;
 
     private Object[][] matrix;
 
-    public Matrix(int width, int height) {
+    public Matrix(
+            int width,
+            int height
+    ) {
         this.width = width;
         this.height = height;
-        matrix = new Object[width][height];
+        this.matrix = new Object[width][height];
     }
 
-    public Matrix(int width, int height, T[][] matrix) {
+    public Matrix(
+            int width,
+            int height,
+            T[][] matrix
+    ) {
         this.width = width;
         this.height = height;
         this.matrix = matrix;
     }
 
-    public T get(int x, int y) {
+    public Matrix() {
+        this.width = 0;
+        this.height = 0;
+        this.matrix = new Object[width][height];
+    }
+
+    public T get(
+            int x,
+            int y
+    ) {
         assert (x >= 0 && x < width && y >= 0 && y < height);
         return (T) matrix[x][y];
     }
 
-    public void set(int x, int y, T obj) {
+    public void set(
+            int x,
+            int y,
+            T obj
+    ) {
         assert (x >= 0 && x < width && y >= 0 && y < height);
         matrix[x][y] = obj;
     }
@@ -40,7 +60,13 @@ public class Matrix<T> {
         return (T[][]) matrix;
     }
 
-    public void setMatrix(T[][] matrix) {
+    public void setMatrix(
+            int width,
+            int height,
+            T[][] matrix
+    ) {
+        this.width = width;
+        this.height = height;
         this.matrix = matrix;
     }
 
@@ -53,10 +79,9 @@ public class Matrix<T> {
             stringBuilder.append("\n\t{ ");
             for (int j = 0; j < height; j++) {
 
-                if(matrix[i][j] == null) {
+                if (matrix[i][j] == null) {
                     stringBuilder.append("null");
-                }
-                else {
+                } else {
                     stringBuilder.append(matrix[i][j].toString());
                 }
 

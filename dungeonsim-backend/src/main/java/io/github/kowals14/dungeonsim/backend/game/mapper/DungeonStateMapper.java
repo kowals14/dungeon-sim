@@ -1,5 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.mapper;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.DungeonEntity;
 import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.model.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
@@ -17,15 +18,18 @@ public class DungeonStateMapper {
     private final RoomMapper roomMapper;
     private final RoundMapper roundMapper;
     private final CharacterMapper characterMapper;
+    private final PlayerMapper playerMapper;
 
     public DungeonStateMapper(
             RoomMapper roomMapper,
             RoundMapper roundMapper,
-            CharacterMapper characterMapper
+            CharacterMapper characterMapper,
+            PlayerMapper playerMapper
     ) {
         this.roomMapper = roomMapper;
         this.roundMapper = roundMapper;
         this.characterMapper = characterMapper;
+        this.playerMapper = playerMapper;
     }
 
     public DungeonStateDTO toDungeonStateDTO(Dungeon dungeon) {
@@ -33,10 +37,11 @@ public class DungeonStateMapper {
             return null;
         }
 
-        Room room = dungeon.getCurrentRoom();
+        Room room = dungeon.getRoom();
         Set<CharacterDTO> characterDTOSet = new HashSet<>();
 
-        for (Map.Entry<UUID, Character> characterEntry : room.getCharacters()
+        for (Map.Entry<UUID, Character> characterEntry : room.getRoomPopulation()
+                                                             .getCharacters()
                                                              .entrySet()) {
             characterDTOSet.add(characterMapper.toCharacterDTO(characterEntry.getValue()));
         }
@@ -44,7 +49,18 @@ public class DungeonStateMapper {
         return new DungeonStateDTO(
                 characterDTOSet,
                 roomMapper.toRoomDTO(room),
-                roundMapper.toRoundDTO(room.getRound())
+                roundMapper.toRoundDTO(dungeon.getRound())
+        );
+    }
+
+    public Dungeon toDungeonModel(DungeonEntity dungeonEntity) {
+        return new Dungeon(
+                dungeonEntity.getDungeonId(),
+                dungeonEntity.getTier(),
+                playerMapper.toPlayerModel(dungeonEntity.getOwner()),
+                dungeonEntity.getRoomTiers(),
+                roomMapper.toRoomModel(dungeonEntity.getCurrentRoom()),
+                roundMapper.toRoundModel(dungeonEntity.getRound())
         );
     }
 }

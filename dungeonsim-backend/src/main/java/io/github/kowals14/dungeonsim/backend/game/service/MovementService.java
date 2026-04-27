@@ -16,11 +16,13 @@ public class MovementService {
     public MovementResult move(
             Room room,
             Character actor,
-            Vector2D targetPosition
+            Vector2D<Integer> targetPosition
     ) {
         Tile targetTile = room.getTile(targetPosition);
-        Tile actorTile = room.getTile(room.getCharacterPosition(actor));
-        Vector2D actorPosition = room.getCharacterPosition(actor);
+        Tile actorTile = room.getTile(room.getRoomPopulation()
+                                          .getPosition(actor.getUuid()));
+        Vector2D<Integer> actorPosition = room.getRoomPopulation()
+                                              .getPosition(actor.getUuid());
 
         MovementResult result = validateMove(
                 room,
@@ -33,9 +35,10 @@ public class MovementService {
         if (result.equals(MovementResult.SUCCESS)) {
             actorTile.setCharacter(null);
             targetTile.setCharacter(actor.getUuid());
-            room.setCharacterPosition(actor, targetPosition);
-            System.out.println("Moved " + actor + " from " + actorPosition +
-                               " to " + targetPosition + ".");
+            room.getRoomPopulation()
+                .setPosition(actor.getUuid(), targetPosition);
+            System.out.println(
+                    "Moved " + actor + " from " + actorPosition + " to " + targetPosition + ".");
         }
 
         return result;
@@ -44,9 +47,9 @@ public class MovementService {
     private MovementResult validateMove(
             Room room,
             Character actor,
-            Vector2D actorPosition,
+            Vector2D<Integer> actorPosition,
             Tile targetTile,
-            Vector2D targetPosition
+            Vector2D<Integer> targetPosition
     ) {
         if (targetTile.getType()
                       .equals(TileType.EMPTY)) {
@@ -56,26 +59,24 @@ public class MovementService {
                          .getSpeed() >= targetPosition.distance(actorPosition)) {
                     return MovementResult.SUCCESS;
                 } else {
-                    System.out.println("Cannot move " + actor + " from " + actorPosition +
-                                       " to " + targetPosition +
-                                       ", it's too far away (Character speed: " +
+                    System.out.println("Cannot move " + actor + " from " + actorPosition + " to " +
+                                       targetPosition + ", it's too far away (Character speed: " +
                                        actor.getBase()
                                             .getAttributes()
-                                            .getSpeed() + ", Distance: " + targetPosition.distance(
-                            actorPosition) +
-                                       ").");
+                                            .getSpeed() + ", Distance: " +
+                                       targetPosition.distance(actorPosition) + ").");
                     return MovementResult.TOO_FAR;
                 }
             } else {
-                System.out.println("Cannot move " + actor + " from " + actorPosition +
-                                   " to " + targetPosition + " due to obstacle.");
+                System.out.println("Cannot move " + actor + " from " + actorPosition + " to " +
+                                   targetPosition + " due to obstacle.");
                 return MovementResult.OBSTACLE_BLOCKING_PATH;
             }
         } else {
-            System.out.println("Cannot move " + actor + " from " + actorPosition +
-                               " to " + targetPosition + " due to invalid target of type " +
-                               targetTile.getType()
-                                         .toString());
+            System.out.println(
+                    "Cannot move " + actor + " from " + actorPosition + " to " + targetPosition +
+                    " due to invalid target of type " + targetTile.getType()
+                                                                  .toString());
             return MovementResult.INVALID_TARGET;
         }
     }

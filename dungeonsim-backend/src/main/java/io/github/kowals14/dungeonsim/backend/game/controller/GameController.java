@@ -1,5 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.controller;
 
+import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
 import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.service.DungeonService;
 import io.github.kowals14.dungeonsim.backend.game.service.PlayerService;
@@ -44,9 +45,10 @@ public class GameController {
 
     @PostMapping("/dungeon/create")
     public String createDungeon(
-            @RequestParam(required = true) UUID playerID
+            @RequestParam(required = true) UUID playerID,
+            @RequestParam(required = true) DungeonTier tier
     ) {
-        dungeonService.createDungeon(playerID);
+        dungeonService.createDungeon(playerID, tier);
         return "received";
     }
 
@@ -55,7 +57,6 @@ public class GameController {
             @RequestParam(required = true) UUID dungeonId
     ) {
         return dungeonService.getDungeon(dungeonId)
-                             .getCurrentRoom()
                              .getRound()
                              .toString();
     }

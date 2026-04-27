@@ -2,11 +2,13 @@ package io.github.kowals14.dungeonsim.backend.game.model;
 
 import io.github.kowals14.dungeonsim.shared.enums.TileSurface;
 import io.github.kowals14.dungeonsim.shared.enums.TileType;
+import jakarta.persistence.Embeddable;
 
 import java.util.UUID;
 
+@Embeddable
 public class Tile {
-    private final TileSurface surface;
+    private TileSurface surface;
     private UUID actorId;
     private TileType type;
 
@@ -18,6 +20,8 @@ public class Tile {
         this.surface = surface;
         this.actorId = null;
     }
+
+    public Tile() { }
 
     public UUID getActorId() {
         return actorId;

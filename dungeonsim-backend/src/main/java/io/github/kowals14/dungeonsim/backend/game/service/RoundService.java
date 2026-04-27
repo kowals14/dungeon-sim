@@ -16,48 +16,35 @@ public class RoundService {
             Round round,
             Character actor
     ) {
+        UUID actorId = actor.getUuid();
 
-        if (!round.isOver()) {
-            UUID actorId = actor.getUuid();
-
-            if (round.getCurrentTurn() != actorId) {
-                System.out.println(
-                        "Invalid turn for actorId: " + actorId + ", current turn is actorId: " +
-                        round.getCurrentTurn());
-                return false;
-            } else if (actor.getStatus() == CharacterStatus.DEAD) {
-                round.nextTurn();
-                System.out.println("Invalid turn for actorId: " + actorId +
-                                   ", they are dead. Current turn is actorId: " +
-                                   round.getCurrentTurn());
-                return false;
-            }
-
-            return true;
+        if (round.getCurrentTurn() != actorId) {
+            System.out.println(
+                    "Invalid turn for actorId: " + actorId + ", current turn is actorId: " +
+                    round.getCurrentTurn());
+            return false;
+        } else if (actor.getStatus() == CharacterStatus.DEAD) {
+            round.nextTurn();
+            System.out.println("Invalid turn for actorId: " + actorId +
+                               ", they are dead. Current turn is actorId: " +
+                               round.getCurrentTurn());
+            return false;
         }
 
-        System.out.println("Round is over.");
-        return false;
-
+        return true;
     }
 
-    public void resetRound(Room room) {
-        room.setRound(new Round(
-                room.getCharacters()
-                    .keySet(), true
-        ));
-    }
-
-    public WinnerResult hasWinner(Room room) {
-        if (room.getPlayerCount() == 0) {
+    public WinnerResult hasWinner(
+            Room room,
+            Round round
+    ) {
+        if (room.getRoomPopulation()
+                .getPlayerCount() == 0) {
             System.out.println("All players dead.");
-            room.getRound()
-                .setOver(true);
             return WinnerResult.PLAYERS_DEAD;
-        } else if (room.getNpcCount() == 0) {
+        } else if (room.getRoomPopulation()
+                       .getNpcCount() == 0) {
             System.out.println("Room cleared.");
-            room.getRound()
-                .setOver(true);
             return WinnerResult.ROOM_CLEARED;
         } else {
             System.out.println("Room still not cleared.");

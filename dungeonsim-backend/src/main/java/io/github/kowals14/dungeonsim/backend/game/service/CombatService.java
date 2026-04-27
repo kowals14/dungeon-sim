@@ -28,7 +28,9 @@ public class CombatService {
     ) {
         AttackResult result = evaluateAttack(room, actor, targetPosition);
         if (result.equals(AttackResult.SUCCESS)) {
-            Character target = room.getCharacter(targetPosition);
+            Character target = room.getRoomPopulation()
+                                   .getCharacter(room.getTile(targetPosition)
+                                                     .getActorId());
 
             assert (target != null);
 
@@ -77,8 +79,11 @@ public class CombatService {
             Character actor,
             Vector2D<Integer> targetPosition
     ) {
-        Vector2D<Integer> actorPositon = room.getCharacterPosition(actor);
-        Character target = room.getCharacter(targetPosition);
+        Vector2D<Integer> actorPositon = room.getRoomPopulation()
+                                             .getPosition(actor.getUuid());
+        Character target = room.getRoomPopulation()
+                               .getCharacter(room.getTile(targetPosition)
+                                                 .getActorId());
 
         if (target != null) {
             if (target.getStatus() == CharacterStatus.ALIVE) {
@@ -127,8 +132,10 @@ public class CombatService {
             character.setStatus(CharacterStatus.DEAD);
             if (character.getType()
                          .equals(CharacterType.PC)) {
-                room.setPlayerCount(room.getPlayerCount() - 1);
-            } else { room.setNpcCount(room.getNpcCount() - 1); }
+                room.getRoomPopulation().setPlayerCount(room.getRoomPopulation()
+                                                            .getPlayerCount() - 1);
+            } else { room.getRoomPopulation().setNpcCount(room.getRoomPopulation()
+                                                              .getNpcCount() - 1); }
             System.out.println(character + " is now dead.");
         } else if (character.getBase()
                             .getAttributes()
@@ -136,8 +143,10 @@ public class CombatService {
             character.setStatus(CharacterStatus.ALIVE);
             if (character.getType()
                          .equals(CharacterType.PC)) {
-                room.setPlayerCount(room.getPlayerCount() + 1);
-            } else { room.setNpcCount(room.getNpcCount() + 1); }
+                room.getRoomPopulation().setPlayerCount(room.getRoomPopulation()
+                                                            .getPlayerCount() + 1);
+            } else { room.getRoomPopulation().setNpcCount(room.getRoomPopulation()
+                                                                 .getNpcCount() + 1); }
             System.out.println(character + " has been revived.");
         }
     }

@@ -58,6 +58,11 @@ public class PlayerService {
                                    .orElse(null);
     }
 
+    public PlayerEntity getPlayerEntity(UUID playerId) {
+        Optional<PlayerEntity> playerEntityOptional = playerRepository.findById(playerId);
+        return playerEntityOptional.orElse(null);
+    }
+
     public PlayerDTO getPlayerDTO(UUID uuid) {
         Player player = getPlayer(uuid);
         if (player != null) {

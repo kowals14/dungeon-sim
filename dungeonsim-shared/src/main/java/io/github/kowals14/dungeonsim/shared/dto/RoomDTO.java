@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public record RoomDTO(
-        UUID roomId,
         Matrix<TileDTO> tiles,
         Map<UUID, Vector2D<Integer>> characterPositions
 ) {}

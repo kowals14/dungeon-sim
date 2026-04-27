@@ -61,54 +61,60 @@ public class DataSeeder implements ApplicationRunner {
             characterTemplateRepository.saveAll(List.of(
                     new CharacterTemplateEntity(
                             "Goblin",
-                            new CharacterBase(new Attributes(10, 2, 1, 3),
-                                              Species.GOBLIN,
-                                              CharacterClass.ROGUE
+                            new CharacterBase(
+                                    new Attributes(10, 2, 1, 3),
+                                    Species.GOBLIN,
+                                    CharacterClass.ROGUE
                             ),
                             weaponRepository.findById("Dagger")
                                             .orElseThrow(),
                             CharacterDifficulty.EASY
                     ), new CharacterTemplateEntity(
                             "Rat",
-                            new CharacterBase(new Attributes(5, 1, 1, 4),
-                                              Species.BEAST,
-                                              CharacterClass.BEAST
+                            new CharacterBase(
+                                    new Attributes(5, 1, 1, 4),
+                                    Species.BEAST,
+                                    CharacterClass.BEAST
                             ),
                             weaponRepository.findById("Bite")
                                             .orElseThrow(),
                             CharacterDifficulty.EASY
                     ), new CharacterTemplateEntity(
                             "Skeleton",
-                            new CharacterBase(new Attributes(12, 2, 2, 2),
-                                              Species.UNDEAD,
-                                              CharacterClass.UNDEAD
+                            new CharacterBase(
+                                    new Attributes(12, 2, 2, 2),
+                                    Species.UNDEAD,
+                                    CharacterClass.UNDEAD
                             ),
                             weaponRepository.findById("Shortsword")
                                             .orElseThrow(),
                             CharacterDifficulty.EASY
                     ), new CharacterTemplateEntity(
                             "Bandit",
-                            new CharacterBase(new Attributes(15, 3, 2, 3),
-                                              Species.HUMAN,
-                                              CharacterClass.ROGUE
+                            new CharacterBase(
+                                    new Attributes(15, 3, 2, 3),
+                                    Species.HUMAN,
+                                    CharacterClass.ROGUE
                             ),
                             weaponRepository.findById("Dagger")
                                             .orElseThrow(),
                             CharacterDifficulty.EASY
                     ), new CharacterTemplateEntity(
                             "Bandit",
-                            new CharacterBase(new Attributes(15, 3, 2, 3),
-                                              Species.ELF,
-                                              CharacterClass.ROGUE
+                            new CharacterBase(
+                                    new Attributes(15, 3, 2, 3),
+                                    Species.ELF,
+                                    CharacterClass.ROGUE
                             ),
                             weaponRepository.findById("Shortbow")
                                             .orElseThrow(),
                             CharacterDifficulty.EASY
                     ), new CharacterTemplateEntity(
                             "Bandit",
-                            new CharacterBase(new Attributes(15, 3, 2, 3),
-                                              Species.ORC,
-                                              CharacterClass.WARRIOR
+                            new CharacterBase(
+                                    new Attributes(15, 3, 2, 3),
+                                    Species.ORC,
+                                    CharacterClass.WARRIOR
                             ),
                             weaponRepository.findById("Handaxe")
                                             .orElseThrow(),
@@ -117,54 +123,60 @@ public class DataSeeder implements ApplicationRunner {
 
                     new CharacterTemplateEntity(
                             "Orc Warrior",
-                            new CharacterBase(new Attributes(25, 5, 3, 2),
-                                              Species.ORC,
-                                              CharacterClass.WARRIOR
+                            new CharacterBase(
+                                    new Attributes(25, 5, 3, 2),
+                                    Species.ORC,
+                                    CharacterClass.WARRIOR
                             ),
                             weaponRepository.findById("Battleaxe")
                                             .orElseThrow(),
                             CharacterDifficulty.MEDIUM
                     ), new CharacterTemplateEntity(
                             "Dark Elf",
-                            new CharacterBase(new Attributes(18, 4, 3, 4),
-                                              Species.ELF,
-                                              CharacterClass.RANGER
+                            new CharacterBase(
+                                    new Attributes(18, 4, 3, 4),
+                                    Species.ELF,
+                                    CharacterClass.RANGER
                             ),
                             weaponRepository.findById("Longbow")
                                             .orElseThrow(),
                             CharacterDifficulty.MEDIUM
                     ), new CharacterTemplateEntity(
                             "Zombie",
-                            new CharacterBase(new Attributes(20, 3, 1, 1),
-                                              Species.UNDEAD,
-                                              CharacterClass.UNDEAD
+                            new CharacterBase(
+                                    new Attributes(20, 3, 1, 1),
+                                    Species.UNDEAD,
+                                    CharacterClass.UNDEAD
                             ),
                             weaponRepository.findById("Smash")
                                             .orElseThrow(),
                             CharacterDifficulty.MEDIUM
                     ), new CharacterTemplateEntity(
                             "Wolf",
-                            new CharacterBase(new Attributes(20, 4, 2, 4),
-                                              Species.BEAST,
-                                              CharacterClass.BEAST
+                            new CharacterBase(
+                                    new Attributes(20, 4, 2, 4),
+                                    Species.BEAST,
+                                    CharacterClass.BEAST
                             ),
                             weaponRepository.findById("Bite")
                                             .orElseThrow(),
                             CharacterDifficulty.MEDIUM
                     ), new CharacterTemplateEntity(
                             "Dark Mage",
-                            new CharacterBase(new Attributes(15, 6, 1, 3),
-                                              Species.HUMAN,
-                                              CharacterClass.MAGE
+                            new CharacterBase(
+                                    new Attributes(15, 6, 1, 3),
+                                    Species.HUMAN,
+                                    CharacterClass.MAGE
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
                             CharacterDifficulty.MEDIUM
                     ), new CharacterTemplateEntity(
                             "Dark Mage",
-                            new CharacterBase(new Attributes(15, 6, 1, 3),
-                                              Species.TIEFLING,
-                                              CharacterClass.MAGE
+                            new CharacterBase(
+                                    new Attributes(15, 6, 1, 3),
+                                    Species.TIEFLING,
+                                    CharacterClass.MAGE
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
@@ -173,36 +185,40 @@ public class DataSeeder implements ApplicationRunner {
 
                     new CharacterTemplateEntity(
                             "Troll",
-                            new CharacterBase(new Attributes(40, 6, 4, 1),
-                                              Species.CONSTRUCT,
-                                              CharacterClass.MONSTER
+                            new CharacterBase(
+                                    new Attributes(40, 6, 4, 1),
+                                    Species.CONSTRUCT,
+                                    CharacterClass.MONSTER
                             ),
                             weaponRepository.findById("Smash")
                                             .orElseThrow(),
                             CharacterDifficulty.HARD
                     ), new CharacterTemplateEntity(
                             "Werewolf",
-                            new CharacterBase(new Attributes(35, 6, 3, 4),
-                                              Species.BEAST,
-                                              CharacterClass.BEAST
+                            new CharacterBase(
+                                    new Attributes(35, 6, 3, 4),
+                                    Species.BEAST,
+                                    CharacterClass.BEAST
                             ),
                             weaponRepository.findById("Claws")
                                             .orElseThrow(),
                             CharacterDifficulty.HARD
                     ), new CharacterTemplateEntity(
                             "Demon",
-                            new CharacterBase(new Attributes(35, 7, 4, 3),
-                                              Species.DEMON,
-                                              CharacterClass.DEMON
+                            new CharacterBase(
+                                    new Attributes(35, 7, 4, 3),
+                                    Species.DEMON,
+                                    CharacterClass.DEMON
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
                             CharacterDifficulty.HARD
                     ), new CharacterTemplateEntity(
                             "Fire Drake",
-                            new CharacterBase(new Attributes(40, 7, 4, 3),
-                                              Species.DRAGONBORN,
-                                              CharacterClass.MONSTER
+                            new CharacterBase(
+                                    new Attributes(40, 7, 4, 3),
+                                    Species.DRAGONBORN,
+                                    CharacterClass.MONSTER
                             ),
                             weaponRepository.findById("Fire Breath")
                                             .orElseThrow(),
@@ -211,27 +227,30 @@ public class DataSeeder implements ApplicationRunner {
 
                     new CharacterTemplateEntity(
                             "Dragon",
-                            new CharacterBase(new Attributes(80, 10, 7, 3),
-                                              Species.DRAGONBORN,
-                                              CharacterClass.MONSTER
+                            new CharacterBase(
+                                    new Attributes(80, 10, 7, 3),
+                                    Species.DRAGONBORN,
+                                    CharacterClass.MONSTER
                             ),
                             weaponRepository.findById("Fire Breath")
                                             .orElseThrow(),
                             CharacterDifficulty.BOSS
                     ), new CharacterTemplateEntity(
                             "Lich",
-                            new CharacterBase(new Attributes(60, 10, 5, 3),
-                                              Species.UNDEAD,
-                                              CharacterClass.UNDEAD
+                            new CharacterBase(
+                                    new Attributes(60, 10, 5, 3),
+                                    Species.UNDEAD,
+                                    CharacterClass.UNDEAD
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
                             CharacterDifficulty.BOSS
                     ), new CharacterTemplateEntity(
                             "Demon Lord",
-                            new CharacterBase(new Attributes(70, 10, 6, 4),
-                                              Species.DEMON,
-                                              CharacterClass.DEMON
+                            new CharacterBase(
+                                    new Attributes(70, 10, 6, 4),
+                                    Species.DEMON,
+                                    CharacterClass.DEMON
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
@@ -239,6 +258,5 @@ public class DataSeeder implements ApplicationRunner {
                     )
             ));
         }
-        // TODO: Seed monster NPC's
     }
 }

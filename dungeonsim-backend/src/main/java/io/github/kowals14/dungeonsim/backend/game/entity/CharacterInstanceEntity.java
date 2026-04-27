@@ -23,7 +23,7 @@ public abstract class CharacterInstanceEntity {
     private CharacterBase characterBase;
 
     @ManyToOne (fetch = FetchType.EAGER)
-    @JoinColumn (name = "weapon_name", referencedColumnName = "weapon_name")
+    @JoinColumn (name = "weapon_name")
     private WeaponEntity weaponEntity;
 
     @Enumerated (EnumType.STRING)

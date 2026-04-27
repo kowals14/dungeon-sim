@@ -10,7 +10,6 @@ import io.github.kowals14.dungeonsim.backend.game.model.Character;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterTemplateRepository;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import io.github.kowals14.dungeonsim.shared.enums.TileType;
 import io.github.kowals14.dungeonsim.shared.utility.Matrix;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
@@ -85,12 +84,9 @@ public class SpawnerService {
 
         if (tile.getType()
                 .equals(TileType.EMPTY)) {
-            room.addCharacter(character);
-            room.setCharacterPosition(character.getUuid(), targetVec);
+            room.getRoomPopulation()
+                .addCharacter(character, targetVec);
             tile.setCharacter(character.getUuid());
-            if (character.getType() == CharacterType.NPC) room.setNpcCount(room.getNpcCount() + 1);
-            if (character.getType() == CharacterType.PC) room.setPlayerCount(
-                    room.getPlayerCount() + 1);
             System.out.println("Spawned " + character);
         }
     }
@@ -113,11 +109,15 @@ public class SpawnerService {
         return available.get(random.nextInt(available.size()));
     }
 
-    public void populateRoom(Room room, List<PlayerCharacter> playerCharacters) {
+    public void populateRoom(
+            Dungeon dungeon
+    ) {
+        Room room = dungeon.getRoom();
         Map<CharacterDifficulty, Integer> spawnCounts = SPAWN_TABLE.get(room.getRoomTier());
 
         for (Map.Entry<CharacterDifficulty, Integer> entry : spawnCounts.entrySet()) {
-            List<CharacterTemplateEntity> pool = characterTemplateRepository.findByDifficulty(entry.getKey());
+            List<CharacterTemplateEntity> pool =
+                    characterTemplateRepository.findByDifficulty(entry.getKey());
 
             for (int i = 0; i < entry.getValue(); i++) {
                 if (pool.isEmpty()) continue;
@@ -135,15 +135,20 @@ public class SpawnerService {
             }
         }
 
-        for (PlayerCharacter playerCharacter : playerCharacters) {
+        for (Player player : dungeon.getLobby().getLobby()) {
             Vector2D<Integer> spawn = getValidSpawn(room);
             if (spawn == null) {
                 System.out.println("Room is full, cannot spawn player.");
                 continue;
             }
-            spawnCharacter(room, playerCharacter, spawn);
+            spawnCharacter(room, player.getCharacter(), spawn);
         }
 
-        room.setRound(new Round(room.getCharacters().keySet(), true));
+        Round round = new Round(room.getRoomPopulation()
+                                    .getCharacters()
+                                    .keySet());
+        round.shuffle();
+
+        dungeon.setRound(round);
     }
 }

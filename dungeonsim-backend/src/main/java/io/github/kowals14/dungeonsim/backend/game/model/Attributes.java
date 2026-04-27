@@ -9,7 +9,12 @@ public class Attributes {
     private int defense;
     private int speed;
 
-    public Attributes() { }
+    public Attributes() {
+        this.health = 0;
+        this.strength = 0;
+        this.defense = 0;
+        this.speed = 0;
+    }
 
     public Attributes(
             int health,

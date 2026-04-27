@@ -3,9 +3,6 @@ package io.github.kowals14.dungeonsim.backend.game.model;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
 import io.github.kowals14.dungeonsim.shared.enums.WeaponType;
 
-/**
- * @param name TODO: Later add a UUID
- */
 public record Weapon(
         String name,
         Dice hitDie,
