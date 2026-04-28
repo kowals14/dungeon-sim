@@ -1,22 +1,18 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
-import io.github.kowals14.dungeonsim.backend.game.entity.PlayerCharacterInstanceEntity;
-import io.github.kowals14.dungeonsim.backend.game.entity.PlayerEntity;
+import io.github.kowals14.dungeonsim.backend.game.entity.Player;
+import io.github.kowals14.dungeonsim.backend.game.entity.PlayerCharacter;
 import io.github.kowals14.dungeonsim.backend.game.enums.CharacterClass;
 import io.github.kowals14.dungeonsim.backend.game.enums.Species;
 import io.github.kowals14.dungeonsim.backend.game.mapper.PlayerMapper;
-import io.github.kowals14.dungeonsim.backend.game.mapper.WeaponMapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Attributes;
 import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
-import io.github.kowals14.dungeonsim.backend.game.model.Player;
-import io.github.kowals14.dungeonsim.backend.game.repository.CharacterTemplateRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.PlayerRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.WeaponRepository;
 import io.github.kowals14.dungeonsim.shared.dto.PlayerDTO;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -29,9 +25,7 @@ public class PlayerService {
     public PlayerService(
             PlayerRepository playerRepository,
             WeaponRepository weaponRepository,
-            PlayerMapper playerMapper,
-            WeaponMapper weaponMapper,
-            CharacterTemplateRepository characterTemplateRepository
+            PlayerMapper playerMapper
     ) {
         this.playerRepository = playerRepository;
         this.weaponRepository = weaponRepository;
@@ -39,7 +33,7 @@ public class PlayerService {
     }
 
     public void createPlayer(String name) {
-        PlayerCharacterInstanceEntity playerCharacterEntity = new PlayerCharacterInstanceEntity(
+        PlayerCharacter playerCharacter = new PlayerCharacter(
                 name,
                 new CharacterBase(new Attributes(2, 4, 3, 7), Species.GNOME, CharacterClass.CLERIC),
                 weaponRepository.findById("Spear")
@@ -47,20 +41,14 @@ public class PlayerService {
                 CharacterStatus.ALIVE
         );
 
-        PlayerEntity playerEntity = new PlayerEntity(playerCharacterEntity);
+        Player player = new Player(playerCharacter);
 
-        playerRepository.save(playerEntity);
+        playerRepository.save(player);
     }
 
     public Player getPlayer(UUID playerId) {
-        Optional<PlayerEntity> playerEntityOptional = playerRepository.findById(playerId);
-        return playerEntityOptional.map(playerMapper::toPlayerModel)
-                                   .orElse(null);
-    }
-
-    public PlayerEntity getPlayerEntity(UUID playerId) {
-        Optional<PlayerEntity> playerEntityOptional = playerRepository.findById(playerId);
-        return playerEntityOptional.orElse(null);
+        return playerRepository.findById(playerId)
+                               .orElseThrow();
     }
 
     public PlayerDTO getPlayerDTO(UUID uuid) {

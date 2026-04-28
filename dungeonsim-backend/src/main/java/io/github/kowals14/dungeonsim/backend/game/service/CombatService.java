@@ -1,9 +1,9 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.Character;
+import io.github.kowals14.dungeonsim.backend.game.entity.Room;
+import io.github.kowals14.dungeonsim.backend.game.entity.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.enums.AttackResult;
-import io.github.kowals14.dungeonsim.backend.game.model.Character;
-import io.github.kowals14.dungeonsim.backend.game.model.Room;
-import io.github.kowals14.dungeonsim.backend.game.model.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
 import io.github.kowals14.dungeonsim.backend.game.utility.GridUtils;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
@@ -15,11 +15,8 @@ import org.springframework.stereotype.Service;
 public class CombatService {
     private final Dice D20 = new Dice(20);
     private final GridUtils gridUtils = new GridUtils();
-    private final RoundService roundService;
 
-    public CombatService(RoundService roundService) {
-        this.roundService = roundService;
-    }
+    public CombatService() { }
 
     public AttackResult attack(
             Room room,
@@ -35,7 +32,7 @@ public class CombatService {
             assert (target != null);
 
             int hitRoll = actor.getWeapon()
-                               .hitDie()
+                               .getHitDie()
                                .roll();
             int defRoll = D20.roll();
             int attackTotal = actor.getBase()
@@ -56,7 +53,7 @@ public class CombatService {
 
             if (attackTotal > defenseTotal) {
                 int damage = actor.getWeapon()
-                                  .dmgDie()
+                                  .getDmgDie()
                                   .roll();
                 target.applyDamage(damage);
                 System.out.println(actor.getName() + " hit " + target.getName() + " for " + damage +
@@ -119,7 +116,7 @@ public class CombatService {
     ) {
         int dx = Math.abs(dst.getX() - src.getX());
         int dy = Math.abs(dst.getY() - src.getY());
-        return Math.max(dx, dy) <= weapon.range();
+        return Math.max(dx, dy) <= weapon.getRange();
     }
 
     private void statusCheck(
@@ -132,10 +129,14 @@ public class CombatService {
             character.setStatus(CharacterStatus.DEAD);
             if (character.getType()
                          .equals(CharacterType.PC)) {
-                room.getRoomPopulation().setPlayerCount(room.getRoomPopulation()
-                                                            .getPlayerCount() - 1);
-            } else { room.getRoomPopulation().setNpcCount(room.getRoomPopulation()
-                                                              .getNpcCount() - 1); }
+                room.getRoomPopulation()
+                    .setPlayerCount(room.getRoomPopulation()
+                                        .getPlayerCount() - 1);
+            } else {
+                room.getRoomPopulation()
+                    .setNpcCount(room.getRoomPopulation()
+                                     .getNpcCount() - 1);
+            }
             System.out.println(character + " is now dead.");
         } else if (character.getBase()
                             .getAttributes()
@@ -143,10 +144,14 @@ public class CombatService {
             character.setStatus(CharacterStatus.ALIVE);
             if (character.getType()
                          .equals(CharacterType.PC)) {
-                room.getRoomPopulation().setPlayerCount(room.getRoomPopulation()
-                                                            .getPlayerCount() + 1);
-            } else { room.getRoomPopulation().setNpcCount(room.getRoomPopulation()
-                                                                 .getNpcCount() + 1); }
+                room.getRoomPopulation()
+                    .setPlayerCount(room.getRoomPopulation()
+                                        .getPlayerCount() + 1);
+            } else {
+                room.getRoomPopulation()
+                    .setNpcCount(room.getRoomPopulation()
+                                     .getNpcCount() + 1);
+            }
             System.out.println(character + " has been revived.");
         }
     }

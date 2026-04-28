@@ -1,8 +1,8 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.Character;
+import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.enums.MovementResult;
-import io.github.kowals14.dungeonsim.backend.game.model.Character;
-import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.utility.GridUtils;
 import io.github.kowals14.dungeonsim.shared.enums.TileType;

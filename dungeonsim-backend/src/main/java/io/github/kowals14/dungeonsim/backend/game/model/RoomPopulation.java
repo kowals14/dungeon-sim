@@ -1,5 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.Character;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 
@@ -7,9 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-
 public class RoomPopulation {
-    private final Map<UUID, Character> characters;
+    private final Map<UUID, io.github.kowals14.dungeonsim.backend.game.entity.Character> characters;
     private final Map<UUID, Vector2D<Integer>> characterPositions;
     private int npcCount;
     private int playerCount;
@@ -22,7 +22,7 @@ public class RoomPopulation {
     }
 
     public void addCharacter(
-            Character character,
+            io.github.kowals14.dungeonsim.backend.game.entity.Character character,
             Vector2D<Integer> position
     ) {
         characters.put(character.getUuid(), character);
@@ -32,13 +32,16 @@ public class RoomPopulation {
     }
 
     public void removeCharacter(UUID uuid) {
-        Character character = characters.remove(uuid);
+        io.github.kowals14.dungeonsim.backend.game.entity.Character
+                character = characters.remove(uuid);
         characterPositions.remove(uuid);
         if (character.getType() == CharacterType.NPC) npcCount--;
         else playerCount--;
     }
 
-    public Character getCharacter(UUID uuid) { return characters.get(uuid); }
+    public io.github.kowals14.dungeonsim.backend.game.entity.Character getCharacter(UUID uuid) {
+        return characters.get(uuid);
+    }
 
     public Vector2D<Integer> getPosition(UUID uuid) { return characterPositions.get(uuid); }
 

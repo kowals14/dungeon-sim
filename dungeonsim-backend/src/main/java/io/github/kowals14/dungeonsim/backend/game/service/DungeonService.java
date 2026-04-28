@@ -1,23 +1,20 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
-import io.github.kowals14.dungeonsim.backend.game.entity.DungeonEntity;
-import io.github.kowals14.dungeonsim.backend.game.entity.PlayerEntity;
-import io.github.kowals14.dungeonsim.backend.game.entity.RoomEntity;
-import io.github.kowals14.dungeonsim.backend.game.entity.RoundEntity;
+import io.github.kowals14.dungeonsim.backend.game.entity.*;
+import io.github.kowals14.dungeonsim.backend.game.entity.Character;
 import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
 import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
 import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.mapper.DungeonStateMapper;
-import io.github.kowals14.dungeonsim.backend.game.model.Character;
-import io.github.kowals14.dungeonsim.backend.game.model.Dungeon;
-import io.github.kowals14.dungeonsim.backend.game.model.Room;
-import io.github.kowals14.dungeonsim.backend.game.model.Round;
 import io.github.kowals14.dungeonsim.backend.game.repository.DungeonRepository;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.UUID;
 
 @Service
 public class DungeonService {
@@ -28,7 +25,7 @@ public class DungeonService {
     private final DungeonStateMapper dungeonStateMapper;
     private final DungeonRepository dungeonRepository;
     private final SpawnerService spawnerService;
-    private final Map<UUID, Dungeon> testDungeonMap;
+    private final RoomService roomService;
 
     public DungeonService(
             PlayerService playerService,
@@ -36,22 +33,23 @@ public class DungeonService {
             RoundService roundService,
             DungeonStateMapper dungeonStateMapper,
             DungeonRepository dungeonRepository,
-            SpawnerService spawnerService
+            SpawnerService spawnerService,
+            RoomService roomService
     ) {
         this.dungeonStateMapper = dungeonStateMapper;
         this.dungeonRepository = dungeonRepository;
         this.spawnerService = spawnerService;
-        this.testDungeonMap = new HashMap<UUID, Dungeon>();
         this.playerService = playerService;
         this.characterService = characterService;
         this.roundService = roundService;
+        this.roomService = roomService;
     }
 
     public void createDungeon(
             UUID playerId,
             DungeonTier dungeonTier
     ) {
-        PlayerEntity playerEntity = playerService.getPlayerEntity(playerId);
+        Player player = playerService.getPlayer(playerId);
 
         List<RoomTier> roomTiers = new ArrayList<>();
 
@@ -59,17 +57,18 @@ public class DungeonService {
             roomTiers.add(dungeonTier.getRandomRoomTier(new Random()));
         }
 
-        RoomEntity roomEntity = new RoomEntity();
-        RoundEntity roundEntity = new RoundEntity();
-
-        DungeonEntity dungeonEntity = new DungeonEntity(
+        Dungeon dungeon = new Dungeon(
                 dungeonTier,
-                playerEntity,
                 roomTiers,
-                roomEntity,
-                roundEntity
+                player,
+                new Room(),
+                new Round()
         );
-        dungeonRepository.save(dungeonEntity);
+
+        roomService.generateRoom(dungeon);
+        spawnerService.spawnCharacters(dungeon);
+
+        dungeonRepository.save(dungeon);
     }
 
     public void commandCharacter(
@@ -87,7 +86,7 @@ public class DungeonService {
         Character actor = room.getRoomPopulation()
                               .getCharacter(actorId);
 
-        Vector2D<Integer> targetPosition = new Vector2D<Integer>(targetX, targetY);
+        Vector2D<Integer> targetPosition = new Vector2D<>(targetX, targetY);
 
         if (roundService.validateTurn(round, actor)) {
             if (characterService.commandCharacter(room, actor, targetPosition, command)
@@ -100,6 +99,7 @@ public class DungeonService {
                     case ROOM_CLEARED -> roomCleared();
                     case PLAYERS_DEAD -> playersDead();
                 }
+                dungeonRepository.save(dungeon);
             }
         }
     }
@@ -109,9 +109,10 @@ public class DungeonService {
     public void playersDead() { }
 
     public Dungeon getDungeon(UUID dungeonId) {
-        Optional<DungeonEntity> dungeonEntityOptional = dungeonRepository.findById(dungeonId);
-        return dungeonEntityOptional.map(dungeonStateMapper::toDungeonModel)
-                                    .orElse(null);
+        Dungeon dungeon = dungeonRepository.findById(dungeonId)
+                                           .orElseThrow();
+        roomService.reconstructPopulation(dungeon.getRoom());
+        return dungeon;
     }
 
     public DungeonStateDTO getDungeonState(UUID dungeonId) {

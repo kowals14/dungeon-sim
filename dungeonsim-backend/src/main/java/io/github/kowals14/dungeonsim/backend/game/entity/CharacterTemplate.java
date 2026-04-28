@@ -8,10 +8,10 @@ import java.util.UUID;
 
 @Entity
 @Table (name = "character_template")
-public class CharacterTemplateEntity {
+public class CharacterTemplate {
     @Id
     @GeneratedValue (strategy = GenerationType.UUID)
-    private UUID templateId;
+    private UUID uuid;
 
     private String name;
 
@@ -20,28 +20,28 @@ public class CharacterTemplateEntity {
 
     @ManyToOne (cascade = CascadeType.DETACH, fetch = FetchType.EAGER)
     @JoinColumn (name = "weapon_name", referencedColumnName = "weapon_name")
-    private WeaponEntity weaponEntity;
+    private Weapon weapon;
 
     @Enumerated (EnumType.STRING)
     private CharacterDifficulty difficulty;
 
-    public CharacterTemplateEntity(
+    public CharacterTemplate(
             String name,
             CharacterBase characterBase,
-            WeaponEntity weaponEntity,
+            Weapon weapon,
             CharacterDifficulty difficulty
     ) {
         this.name = name;
         this.characterBase = characterBase;
-        this.weaponEntity = weaponEntity;
+        this.weapon = weapon;
         this.difficulty = difficulty;
     }
 
-    public CharacterTemplateEntity() {}
+    public CharacterTemplate() { }
 
-    public WeaponEntity getWeaponEntity() { return weaponEntity; }
+    public Weapon getWeaponEntity() { return weapon; }
 
-    public UUID getTemplateId() { return templateId; }
+    public UUID getUuid() { return uuid; }
 
     public CharacterBase getCharacterBase() { return characterBase; }
 

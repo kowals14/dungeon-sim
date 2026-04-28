@@ -1,36 +1,51 @@
-package io.github.kowals14.dungeonsim.backend.game.model;
+package io.github.kowals14.dungeonsim.backend.game.entity;
 
+import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
+import jakarta.persistence.*;
 
 import java.util.UUID;
 
+@Entity
+@Inheritance (strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn (name = "character_type")
+@Table (name = "character")
 public abstract class Character {
-    private final UUID uuid;
-    private final String name;
-    private final CharacterBase base;
-    private final CharacterType type;
+    @Id
+    @GeneratedValue (strategy = GenerationType.UUID)
+    @Column (name = "character_id")
+    private UUID uuid;
+
+    private String name;
+
+    @Embedded
+    private CharacterBase base;
+
     private int currentHp;
+
+    @ManyToOne (fetch = FetchType.EAGER)
+    @JoinColumn (name = "weapon_name")
     private Weapon weapon;
+
+    @Enumerated (EnumType.STRING)
     private CharacterStatus status;
 
     public Character(
-            UUID uuid,
             String name,
             CharacterBase base,
-            CharacterType type,
             Weapon weapon,
             CharacterStatus status
     ) {
-        this.uuid = uuid;
         this.name = name;
         this.base = base;
-        this.type = type;
         this.currentHp = base.getAttributes()
                              .getHealth();
         this.weapon = weapon;
         this.status = status;
     }
+
+    public Character() { }
 
     public UUID getUuid() { return uuid; }
 
@@ -52,7 +67,7 @@ public abstract class Character {
 
     public void setWeapon(Weapon weapon) { this.weapon = weapon; }
 
-    public CharacterType getType() { return type; }
+    public abstract CharacterType getType();
 
     @Override
     public String toString() { return name + " (characterId: " + uuid + ")"; }

@@ -10,7 +10,9 @@ public class TileMapper {
         return new TileDTO(
                 tile.getActorId(),
                 tile.getSurface(),
-                tile.getType()
+                tile.getType(),
+                tile.getX(),
+                tile.getY()
         );
     }
 }

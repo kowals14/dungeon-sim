@@ -1,6 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.utility;
 
-import io.github.kowals14.dungeonsim.backend.game.model.Room;
+import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.shared.enums.TileType;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
@@ -12,8 +12,12 @@ public class GridUtils {
             Vector2D src,
             Vector2D dst
     ) {
-        int x0 = src.getX().intValue(), y0 = src.getY().intValue();
-        int x1 = dst.getX().intValue(), y1 = dst.getY().intValue();
+        int x0 = src.getX()
+                    .intValue(), y0 = src.getY()
+                                         .intValue();
+        int x1 = dst.getX()
+                    .intValue(), y1 = dst.getY()
+                                         .intValue();
 
         int dx = Math.abs(x1 - x0);
         int dy = Math.abs(y1 - y0);

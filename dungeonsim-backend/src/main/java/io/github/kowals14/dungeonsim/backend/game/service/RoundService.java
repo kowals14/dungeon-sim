@@ -1,9 +1,9 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.Character;
+import io.github.kowals14.dungeonsim.backend.game.entity.Room;
+import io.github.kowals14.dungeonsim.backend.game.entity.Round;
 import io.github.kowals14.dungeonsim.backend.game.enums.WinnerResult;
-import io.github.kowals14.dungeonsim.backend.game.model.Character;
-import io.github.kowals14.dungeonsim.backend.game.model.Room;
-import io.github.kowals14.dungeonsim.backend.game.model.Round;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import org.springframework.stereotype.Service;
 
@@ -18,12 +18,14 @@ public class RoundService {
     ) {
         UUID actorId = actor.getUuid();
 
-        if (round.getCurrentTurn() != actorId) {
+        if (!round.getCurrentTurn()
+                  .equals(actorId)) {
             System.out.println(
                     "Invalid turn for actorId: " + actorId + ", current turn is actorId: " +
                     round.getCurrentTurn());
             return false;
-        } else if (actor.getStatus() == CharacterStatus.DEAD) {
+        } else if (actor.getStatus()
+                        .equals(CharacterStatus.DEAD)) {
             round.nextTurn();
             System.out.println("Invalid turn for actorId: " + actorId +
                                ", they are dead. Current turn is actorId: " +

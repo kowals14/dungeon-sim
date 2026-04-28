@@ -1,13 +1,10 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.Character;
+import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.enums.AttackResult;
 import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
 import io.github.kowals14.dungeonsim.backend.game.enums.MovementResult;
-import io.github.kowals14.dungeonsim.backend.game.mapper.CharacterMapper;
-import io.github.kowals14.dungeonsim.backend.game.model.Character;
-import io.github.kowals14.dungeonsim.backend.game.model.Room;
-import io.github.kowals14.dungeonsim.backend.game.repository.CharacterRepository;
-import io.github.kowals14.dungeonsim.backend.game.repository.CharacterTemplateRepository;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
@@ -16,22 +13,13 @@ import org.springframework.stereotype.Service;
 public class CharacterService {
     private final CombatService combatService;
     private final MovementService movementService;
-    private final CharacterRepository characterRepository;
-    private final CharacterMapper characterMapper;
-    private final CharacterTemplateRepository characterTemplateRepository;
 
     public CharacterService(
             CombatService combatService,
-            MovementService movementService,
-            CharacterRepository characterRepository,
-            CharacterMapper characterMapper,
-            CharacterTemplateRepository characterTemplateRepository
+            MovementService movementService
     ) {
         this.combatService = combatService;
         this.movementService = movementService;
-        this.characterRepository = characterRepository;
-        this.characterMapper = characterMapper;
-        this.characterTemplateRepository = characterTemplateRepository;
     }
 
     public CommandResult commandCharacter(

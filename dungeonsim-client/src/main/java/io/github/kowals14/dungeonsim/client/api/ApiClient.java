@@ -1,7 +1,6 @@
 package io.github.kowals14.dungeonsim.client.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.github.kowals14.dungeonsim.shared.dto.TestDTO;
 
 import java.io.IOException;
 import java.net.URI;
@@ -31,7 +30,7 @@ public class ApiClient {
         HttpResponse<String> response =
                 httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
-        return mapper.readValue(response.body(), TestDTO.class).body();
+        return "test sent";
     }
 
 

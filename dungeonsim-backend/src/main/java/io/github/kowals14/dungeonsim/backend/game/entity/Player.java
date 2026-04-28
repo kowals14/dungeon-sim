@@ -1,18 +1,27 @@
-package io.github.kowals14.dungeonsim.backend.game.model;
+package io.github.kowals14.dungeonsim.backend.game.entity;
+
+import jakarta.persistence.*;
 
 import java.util.UUID;
 
+@Entity
+@Table (name = "player")
 public class Player {
-    private final UUID uuid;
+    @Id
+    @GeneratedValue (strategy = GenerationType.UUID)
+    private UUID uuid;
+
+    @OneToOne (cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn (name = "character_id", referencedColumnName = "character_id")
     private PlayerCharacter character;
 
     public Player(
-            UUID uuid,
             PlayerCharacter character
     ) {
-        this.uuid = uuid;
         this.character = character;
     }
+
+    public Player() { }
 
     public UUID getUuid() { return uuid; }
 

@@ -1,6 +1,14 @@
 package io.github.kowals14.dungeonsim.shared.utility;
 
-public class Matrix<T> {
+
+import jakarta.persistence.Embeddable;
+
+import java.util.Iterator;
+import java.util.Spliterator;
+import java.util.function.Consumer;
+
+@Embeddable
+public class Matrix<T> implements Iterable<T> {
     private int width;
     private int height;
 
@@ -94,6 +102,27 @@ public class Matrix<T> {
         stringBuilder.append("\n}");
 
         return stringBuilder.toString();
+    }
+
+    @Override
+    public Iterator<T> iterator() {
+        return null;
+    }
+
+    @Override
+    public void forEach(Consumer<? super T> action) {
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                T t = (T) this.matrix[i][j];
+                action.accept(t);
+            }
+
+        }
+    }
+
+    @Override
+    public Spliterator<T> spliterator() {
+        return Iterable.super.spliterator();
     }
 }
 

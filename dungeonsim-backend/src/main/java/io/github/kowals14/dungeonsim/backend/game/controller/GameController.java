@@ -1,7 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.controller;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
-import io.github.kowals14.dungeonsim.backend.game.model.Room;
 import io.github.kowals14.dungeonsim.backend.game.service.DungeonService;
 import io.github.kowals14.dungeonsim.backend.game.service.PlayerService;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
@@ -11,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping ("/api")
 public class GameController {
 
     private final DungeonService dungeonService;
@@ -25,13 +24,13 @@ public class GameController {
         this.playerService = playerService;
     }
 
-    @PostMapping("/character/command")
+    @PostMapping ("/character/command")
     public String commandCharacter(
-            @RequestParam(required = true) UUID dungeonId,
-            @RequestParam(required = true) UUID actorId,
-            @RequestParam(required = true) String command,
-            @RequestParam(required = true) int targetX,
-            @RequestParam(required = true) int targetY
+            @RequestParam (required = true) UUID dungeonId,
+            @RequestParam (required = true) UUID actorId,
+            @RequestParam (required = true) String command,
+            @RequestParam (required = true) int targetX,
+            @RequestParam (required = true) int targetY
     ) {
         dungeonService.commandCharacter(
                 dungeonId,
@@ -43,39 +42,39 @@ public class GameController {
         return "received";
     }
 
-    @PostMapping("/dungeon/create")
+    @PostMapping ("/dungeon/create")
     public String createDungeon(
-            @RequestParam(required = true) UUID playerID,
-            @RequestParam(required = true) DungeonTier tier
+            @RequestParam (required = true) UUID playerID,
+            @RequestParam (required = true) DungeonTier tier
     ) {
         dungeonService.createDungeon(playerID, tier);
         return "received";
     }
 
-    @GetMapping("/dungeon/round")
+    @GetMapping ("/dungeon/round")
     public String getRound(
-            @RequestParam(required = true) UUID dungeonId
+            @RequestParam (required = true) UUID dungeonId
     ) {
         return dungeonService.getDungeon(dungeonId)
                              .getRound()
                              .toString();
     }
 
-    @GetMapping("/dungeon/state")
+    @GetMapping ("/dungeon/state")
     public DungeonStateDTO getDungeonState(
             @RequestParam UUID dungeonId
     ) {
         return dungeonService.getDungeonState(dungeonId);
     }
 
-    @PostMapping("/player/create")
+    @PostMapping ("/player/create")
     public void createPlayer(
             @RequestParam String name
     ) {
         playerService.createPlayer(name);
     }
 
-    @GetMapping("/player/get")
+    @GetMapping ("/player/get")
     public PlayerDTO getPlayer(
             @RequestParam UUID uuid
     ) {

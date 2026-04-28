@@ -1,17 +1,15 @@
 package io.github.kowals14.dungeonsim.backend.game.service;
 
-import io.github.kowals14.dungeonsim.backend.game.entity.CharacterTemplateEntity;
-import io.github.kowals14.dungeonsim.backend.game.entity.NpcInstanceEntity;
+import io.github.kowals14.dungeonsim.backend.game.entity.*;
+import io.github.kowals14.dungeonsim.backend.game.entity.Character;
 import io.github.kowals14.dungeonsim.backend.game.enums.CharacterDifficulty;
 import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.mapper.CharacterMapper;
-import io.github.kowals14.dungeonsim.backend.game.model.*;
-import io.github.kowals14.dungeonsim.backend.game.model.Character;
+import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterTemplateRepository;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.shared.enums.TileType;
-import io.github.kowals14.dungeonsim.shared.utility.Matrix;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
@@ -56,20 +54,20 @@ public class SpawnerService {
     }
 
     public Optional<NonPlayableCharacter> createNPC(UUID uuid) {
-        CharacterTemplateEntity characterTemplateEntity = characterTemplateRepository.findById(uuid)
-                                                                                     .orElse(null);
+        CharacterTemplate characterTemplate = characterTemplateRepository.findById(uuid)
+                                                                         .orElse(null);
 
-        if (characterTemplateEntity != null) {
-            NpcInstanceEntity npcInstanceEntity = new NpcInstanceEntity(
-                    characterTemplateEntity.getName(),
-                    characterTemplateEntity.getCharacterBase(),
-                    characterTemplateEntity.getWeaponEntity(),
+        if (characterTemplate != null) {
+            NonPlayableCharacter nonPlayableCharacter = new NonPlayableCharacter(
+                    characterTemplate.getName(),
+                    characterTemplate.getCharacterBase(),
+                    characterTemplate.getWeaponEntity(),
                     CharacterStatus.ALIVE
             );
 
-            characterRepository.save(npcInstanceEntity);
-            return Optional.of((NonPlayableCharacter) characterMapper.toCharacterModel(
-                    npcInstanceEntity));
+            characterRepository.save(nonPlayableCharacter);
+
+            return Optional.of(nonPlayableCharacter);
         }
 
         return Optional.empty();
@@ -93,13 +91,13 @@ public class SpawnerService {
 
     private Vector2D<Integer> getValidSpawn(Room room) {
         List<Vector2D<Integer>> available = new ArrayList<>();
-        Matrix<Tile> tiles = room.getTiles();
+        List<Tile> tiles = room.getTiles();
 
-        for (int x = 0; x < tiles.getWidth(); x++) {
-            for (int y = 0; y < tiles.getHeight(); y++) {
-                if (tiles.get(x, y)
-                         .getType()
-                         .equals(TileType.EMPTY)) {
+        for (int x = 0; x < room.getWidth(); x++) {
+            for (int y = 0; y < room.getHeight(); y++) {
+                if (room.getTile(new Vector2D<>(x, y))
+                        .getType()
+                        .equals(TileType.EMPTY)) {
                     available.add(new Vector2D<>(x, y));
                 }
             }
@@ -109,22 +107,22 @@ public class SpawnerService {
         return available.get(random.nextInt(available.size()));
     }
 
-    public void populateRoom(
+    public void spawnCharacters(
             Dungeon dungeon
     ) {
         Room room = dungeon.getRoom();
         Map<CharacterDifficulty, Integer> spawnCounts = SPAWN_TABLE.get(room.getRoomTier());
 
         for (Map.Entry<CharacterDifficulty, Integer> entry : spawnCounts.entrySet()) {
-            List<CharacterTemplateEntity> pool =
+            List<CharacterTemplate> pool =
                     characterTemplateRepository.findByDifficulty(entry.getKey());
 
             for (int i = 0; i < entry.getValue(); i++) {
                 if (pool.isEmpty()) continue;
 
-                CharacterTemplateEntity template = pool.get(random.nextInt(pool.size()));
+                CharacterTemplate template = pool.get(random.nextInt(pool.size()));
 
-                createNPC(template.getTemplateId()).ifPresent(npc -> {
+                createNPC(template.getUuid()).ifPresent(npc -> {
                     Vector2D<Integer> spawn = getValidSpawn(room);
                     if (spawn == null) {
                         System.out.println("Room is full, cannot spawn NPC.");
@@ -135,18 +133,16 @@ public class SpawnerService {
             }
         }
 
-        for (Player player : dungeon.getLobby().getLobby()) {
-            Vector2D<Integer> spawn = getValidSpawn(room);
-            if (spawn == null) {
-                System.out.println("Room is full, cannot spawn player.");
-                continue;
-            }
-            spawnCharacter(room, player.getCharacter(), spawn);
-        }
+        spawnCharacter(room,
+                       dungeon.getPlayer()
+                              .getCharacter(),
+                       getValidSpawn(room)
+        );
 
-        Round round = new Round(room.getRoomPopulation()
-                                    .getCharacters()
-                                    .keySet());
+        Round round = new Round(dungeon.getRoom()
+                                       .getRoomPopulation()
+                                       .getCharacters()
+                                       .keySet());
         round.shuffle();
 
         dungeon.setRound(round);

@@ -1,25 +1,32 @@
-package io.github.kowals14.dungeonsim.backend.game.model;
+package io.github.kowals14.dungeonsim.backend.game.entity;
 
+import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 
-import java.util.UUID;
-
+@Entity
+@DiscriminatorValue ("NPC")
 public class NonPlayableCharacter extends Character {
     public NonPlayableCharacter(
-            UUID uuid,
             String name,
             CharacterBase characterBase,
             Weapon weapon,
             CharacterStatus status
     ) {
         super(
-                uuid,
                 name,
                 characterBase,
-                CharacterType.NPC,
                 weapon,
                 status
         );
+    }
+
+    public NonPlayableCharacter() { }
+
+    @Override
+    public CharacterType getType() {
+        return CharacterType.NPC;
     }
 }

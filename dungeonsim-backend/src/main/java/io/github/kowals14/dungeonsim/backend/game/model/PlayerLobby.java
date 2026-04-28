@@ -1,5 +1,7 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.Player;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;

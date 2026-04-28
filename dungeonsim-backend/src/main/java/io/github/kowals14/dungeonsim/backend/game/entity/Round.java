@@ -1,11 +1,31 @@
-package io.github.kowals14.dungeonsim.backend.game.model;
+package io.github.kowals14.dungeonsim.backend.game.entity;
+
+import jakarta.persistence.*;
 
 import java.util.*;
 
+@Entity
+@Table (name = "round")
 public class Round {
-    private final List<UUID> turnOrder;
-    private int roundCount;
+    @Id
+    @GeneratedValue (strategy = GenerationType.UUID)
+    @Column (name = "round_id")
+    private UUID uuid;
+
+    @ElementCollection (fetch = FetchType.EAGER)
+    @CollectionTable (name = "round_turn_order", joinColumns = @JoinColumn (name = "round_id"))
+    @Column (name = "character_id")
+    @OrderColumn (name = "turn_index")
+    private List<UUID> turnOrder;
+
     private int currentTurnIndex;
+    private int roundCount;
+
+    @OneToOne
+    @JoinColumn (name = "dungeon_id")
+    private Dungeon dungeon;
+
+    public Round() { }
 
     public Round(
             List<UUID> turnOrder,
@@ -15,18 +35,6 @@ public class Round {
         this.turnOrder = turnOrder;
         this.roundCount = roundCount;
         this.currentTurnIndex = currentTurnIndex;
-    }
-
-    public Round() {
-        turnOrder = new ArrayList<>();
-        roundCount = 0;
-        currentTurnIndex = 0;
-    }
-
-    public Round(Round round) {
-        this.turnOrder = round.turnOrder;
-        this.roundCount = round.roundCount;
-        this.currentTurnIndex = round.currentTurnIndex;
     }
 
     public Round(
@@ -46,7 +54,7 @@ public class Round {
     }
 
     public UUID getCurrentTurn() {
-        return turnOrder.get(currentTurnIndex);
+        return getTurnOrder().get(currentTurnIndex);
     }
 
     public int getRoundCount() { return roundCount; }
