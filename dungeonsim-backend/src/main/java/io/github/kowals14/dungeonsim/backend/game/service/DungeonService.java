@@ -45,7 +45,7 @@ public class DungeonService {
         this.roomService = roomService;
     }
 
-    public void createDungeon(
+    public UUID createDungeon(
             UUID playerId,
             DungeonTier dungeonTier
     ) {
@@ -69,6 +69,8 @@ public class DungeonService {
         spawnerService.spawnCharacters(dungeon);
 
         dungeonRepository.save(dungeon);
+
+        return dungeon.getUuid();
     }
 
     public void commandCharacter(

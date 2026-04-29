@@ -32,7 +32,7 @@ public class PlayerService {
         this.playerMapper = playerMapper;
     }
 
-    public void createPlayer(String name) {
+    public UUID createPlayer(String name) {
         PlayerCharacter playerCharacter = new PlayerCharacter(
                 name,
                 new CharacterBase(new Attributes(2, 4, 3, 7), Species.GNOME, CharacterClass.CLERIC),
@@ -44,6 +44,8 @@ public class PlayerService {
         Player player = new Player(playerCharacter);
 
         playerRepository.save(player);
+
+        return player.getUuid();
     }
 
     public Player getPlayer(UUID playerId) {

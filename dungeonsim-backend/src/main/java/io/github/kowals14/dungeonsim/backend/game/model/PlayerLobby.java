@@ -18,7 +18,7 @@ public class PlayerLobby {
     ) {
         this.owner = owner;
         this.lobbyCap = lobbyCap;
-        this.connectedPlayers = new ArrayList<Player>(lobbyCap);
+        this.connectedPlayers = new ArrayList<>(lobbyCap);
     }
 
     public Player getOwner() { return owner; }

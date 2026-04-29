@@ -8,6 +8,7 @@ import io.github.kowals14.dungeonsim.backend.game.mapper.CharacterMapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterTemplateRepository;
+import io.github.kowals14.dungeonsim.backend.game.repository.RoomRepository;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.shared.enums.TileType;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
@@ -38,16 +39,20 @@ public class SpawnerService {
             RoomTier.BOSS,
             Map.of(CharacterDifficulty.BOSS, 1)
     );
+
+    private final RoomRepository roomRepository;
     private final CharacterMapper characterMapper;
     private final CharacterRepository characterRepository;
     private final CharacterTemplateRepository characterTemplateRepository;
     private final Random random = new Random();
 
     public SpawnerService(
+            RoomRepository roomRepository,
             CharacterMapper characterMapper,
             CharacterRepository characterRepository,
             CharacterTemplateRepository characterTemplateRepository
     ) {
+        this.roomRepository = roomRepository;
         this.characterMapper = characterMapper;
         this.characterRepository = characterRepository;
         this.characterTemplateRepository = characterTemplateRepository;
@@ -85,26 +90,91 @@ public class SpawnerService {
             room.getRoomPopulation()
                 .addCharacter(character, targetVec);
             tile.setCharacter(character.getUuid());
-            System.out.println("Spawned " + character);
+            System.out.println("Spawned " + character + "at " + targetVec);
         }
     }
 
-    private Vector2D<Integer> getValidSpawn(Room room) {
-        List<Vector2D<Integer>> available = new ArrayList<>();
-        List<Tile> tiles = room.getTiles();
+    private List<Double> computeWeights(
+            List<Integer> yPoints,
+            double lambda,
+            int h
+    ) {
+        List<Double> weights = new ArrayList<>();
+
+        for (double y : yPoints) {
+            double weight = Math.exp(-lambda * (h - y));
+            weights.add(weight);
+        }
+
+        double total = weights.stream()
+                              .mapToDouble(w -> w)
+                              .sum();
+
+
+        weights.replaceAll(w -> (w / total));
+
+        return weights;
+    }
+
+    public Integer sampleSpawnPoint(
+            List<Integer> yPoints,
+            List<Double> weights
+    ) {
+        double roll = Math.random();
+        double cumulative = 0;
+        for (int i = 0; i < yPoints.size(); i++) {
+            cumulative += weights.get(i);
+            if (roll < cumulative) {
+                return yPoints.get(i);
+            }
+        }
+
+        return yPoints.get(yPoints.size() - 1); // fallback
+    }
+
+    private Map<Integer, List<Vector2D<Integer>>> getAvailableTiles(Room room) {
+        Map<Integer, List<Vector2D<Integer>>> availableTiles = new HashMap<>();
 
         for (int x = 0; x < room.getWidth(); x++) {
             for (int y = 0; y < room.getHeight(); y++) {
                 if (room.getTile(new Vector2D<>(x, y))
                         .getType()
                         .equals(TileType.EMPTY)) {
-                    available.add(new Vector2D<>(x, y));
+                    availableTiles.computeIfAbsent(y, k -> new ArrayList<>());
+                    availableTiles.get(y)
+                                  .add(new Vector2D<Integer>(x, y));
                 }
             }
         }
 
-        if (available.isEmpty()) return null;
-        return available.get(random.nextInt(available.size()));
+        if (availableTiles.isEmpty()) return null;
+        return availableTiles;
+    }
+
+    private Vector2D<Integer> getValidSpawn(
+            Room room,
+            CharacterDifficulty difficulty,
+            Map<Integer, List<Vector2D<Integer>>> availableTiles
+    ) {
+        List<Integer> yPoints = availableTiles.keySet()
+                                              .stream()
+                                              .toList();
+
+        // calculate gradient values for corresponding y values in map
+        List<Double> weights = computeWeights(yPoints, difficulty.getLambda(), room.getHeight());
+
+        // roll for random weight to get coordinate pool
+        List<Vector2D<Integer>> pool = availableTiles.get(sampleSpawnPoint(yPoints, weights));
+
+        // roll for random coordinates within the pool
+        Vector2D<Integer> coordinates = pool.get(random.nextInt(pool.size()));
+
+        // update the tile map to avoid assigning two characters to the same spawn point
+        List<Vector2D<Integer>> coordList = availableTiles.get(coordinates.getY());
+        coordList.remove(coordinates);
+        if (coordList.isEmpty()) availableTiles.remove(coordinates.getY());
+
+        return coordinates;
     }
 
     public void spawnCharacters(
@@ -113,38 +183,42 @@ public class SpawnerService {
         Room room = dungeon.getRoom();
         Map<CharacterDifficulty, Integer> spawnCounts = SPAWN_TABLE.get(room.getRoomTier());
 
-        for (Map.Entry<CharacterDifficulty, Integer> entry : spawnCounts.entrySet()) {
-            List<CharacterTemplate> pool =
-                    characterTemplateRepository.findByDifficulty(entry.getKey());
+        Map<Integer, List<Vector2D<Integer>>> availableTiles = getAvailableTiles(room);
 
-            for (int i = 0; i < entry.getValue(); i++) {
-                if (pool.isEmpty()) continue;
+        if (availableTiles != null) {
+            for (Map.Entry<CharacterDifficulty, Integer> entry : spawnCounts.entrySet()) {
+                List<CharacterTemplate> pool =
+                        characterTemplateRepository.findByDifficulty(entry.getKey());
 
-                CharacterTemplate template = pool.get(random.nextInt(pool.size()));
+                for (int i = 0; i < entry.getValue(); i++) {
+                    if (pool.isEmpty()) continue;
 
-                createNPC(template.getUuid()).ifPresent(npc -> {
-                    Vector2D<Integer> spawn = getValidSpawn(room);
-                    if (spawn == null) {
-                        System.out.println("Room is full, cannot spawn NPC.");
-                        return;
-                    }
-                    spawnCharacter(room, npc, spawn);
-                });
+                    CharacterTemplate template = pool.get(random.nextInt(pool.size()));
+
+                    createNPC(template.getUuid()).ifPresent(npc -> {
+                        spawnCharacter(
+                                room,
+                                npc,
+                                getValidSpawn(room, template.getDifficulty(), availableTiles)
+                        );
+                    });
+                }
             }
+
+            spawnCharacter(
+                    room,
+                    dungeon.getPlayer()
+                           .getCharacter(),
+                    getValidSpawn(room, CharacterDifficulty.PLAYER, availableTiles)
+            );
+
+            Round round = new Round(dungeon.getRoom()
+                                           .getRoomPopulation()
+                                           .getCharacters()
+                                           .keySet());
+            round.shuffle();
+
+            dungeon.setRound(round);
         }
-
-        spawnCharacter(room,
-                       dungeon.getPlayer()
-                              .getCharacter(),
-                       getValidSpawn(room)
-        );
-
-        Round round = new Round(dungeon.getRoom()
-                                       .getRoomPopulation()
-                                       .getCharacters()
-                                       .keySet());
-        round.shuffle();
-
-        dungeon.setRound(round);
     }
 }

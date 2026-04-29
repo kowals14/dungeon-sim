@@ -43,12 +43,11 @@ public class GameController {
     }
 
     @PostMapping ("/dungeon/create")
-    public String createDungeon(
+    public UUID createDungeon(
             @RequestParam (required = true) UUID playerID,
             @RequestParam (required = true) DungeonTier tier
     ) {
-        dungeonService.createDungeon(playerID, tier);
-        return "received";
+        return dungeonService.createDungeon(playerID, tier);
     }
 
     @GetMapping ("/dungeon/round")
@@ -68,10 +67,10 @@ public class GameController {
     }
 
     @PostMapping ("/player/create")
-    public void createPlayer(
+    public UUID createPlayer(
             @RequestParam String name
     ) {
-        playerService.createPlayer(name);
+        return playerService.createPlayer(name);
     }
 
     @GetMapping ("/player/get")
