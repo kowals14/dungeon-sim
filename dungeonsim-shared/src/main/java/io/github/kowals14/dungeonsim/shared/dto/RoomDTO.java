@@ -7,6 +7,5 @@ import java.util.Map;
 import java.util.UUID;
 
 public record RoomDTO(
-        List<TileDTO> tiles,
-        Map<UUID, Vector2D<Integer>> characterPositions
+        List<TileDTO> tiles
 ) {}

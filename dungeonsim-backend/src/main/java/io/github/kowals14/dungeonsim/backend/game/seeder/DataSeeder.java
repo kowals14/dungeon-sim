@@ -3,7 +3,7 @@ package io.github.kowals14.dungeonsim.backend.game.seeder;
 import io.github.kowals14.dungeonsim.backend.game.entity.CharacterTemplate;
 import io.github.kowals14.dungeonsim.backend.game.entity.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.enums.CharacterClass;
-import io.github.kowals14.dungeonsim.backend.game.enums.CharacterDifficulty;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
 import io.github.kowals14.dungeonsim.backend.game.enums.Species;
 import io.github.kowals14.dungeonsim.backend.game.model.Attributes;
 import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
@@ -68,7 +68,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Dagger")
                                             .orElseThrow(),
-                            CharacterDifficulty.EASY
+                            CharacterTier.EASY
                     ), new CharacterTemplate(
                             "Rat",
                             new CharacterBase(
@@ -78,7 +78,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Bite")
                                             .orElseThrow(),
-                            CharacterDifficulty.EASY
+                            CharacterTier.EASY
                     ), new CharacterTemplate(
                             "Skeleton",
                             new CharacterBase(
@@ -88,7 +88,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Shortsword")
                                             .orElseThrow(),
-                            CharacterDifficulty.EASY
+                            CharacterTier.EASY
                     ), new CharacterTemplate(
                             "Bandit",
                             new CharacterBase(
@@ -98,7 +98,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Dagger")
                                             .orElseThrow(),
-                            CharacterDifficulty.EASY
+                            CharacterTier.EASY
                     ), new CharacterTemplate(
                             "Bandit",
                             new CharacterBase(
@@ -108,7 +108,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Shortbow")
                                             .orElseThrow(),
-                            CharacterDifficulty.EASY
+                            CharacterTier.EASY
                     ), new CharacterTemplate(
                             "Bandit",
                             new CharacterBase(
@@ -118,7 +118,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Handaxe")
                                             .orElseThrow(),
-                            CharacterDifficulty.EASY
+                            CharacterTier.EASY
                     ),
 
                     new CharacterTemplate(
@@ -130,7 +130,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Battleaxe")
                                             .orElseThrow(),
-                            CharacterDifficulty.MEDIUM
+                            CharacterTier.MEDIUM
                     ), new CharacterTemplate(
                             "Dark Elf",
                             new CharacterBase(
@@ -140,7 +140,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Longbow")
                                             .orElseThrow(),
-                            CharacterDifficulty.MEDIUM
+                            CharacterTier.MEDIUM
                     ), new CharacterTemplate(
                             "Zombie",
                             new CharacterBase(
@@ -150,7 +150,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Smash")
                                             .orElseThrow(),
-                            CharacterDifficulty.MEDIUM
+                            CharacterTier.MEDIUM
                     ), new CharacterTemplate(
                             "Wolf",
                             new CharacterBase(
@@ -160,7 +160,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Bite")
                                             .orElseThrow(),
-                            CharacterDifficulty.MEDIUM
+                            CharacterTier.MEDIUM
                     ), new CharacterTemplate(
                             "Dark Mage",
                             new CharacterBase(
@@ -170,7 +170,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
-                            CharacterDifficulty.MEDIUM
+                            CharacterTier.MEDIUM
                     ), new CharacterTemplate(
                             "Dark Mage",
                             new CharacterBase(
@@ -180,7 +180,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
-                            CharacterDifficulty.MEDIUM
+                            CharacterTier.MEDIUM
                     ),
 
                     new CharacterTemplate(
@@ -192,7 +192,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Smash")
                                             .orElseThrow(),
-                            CharacterDifficulty.HARD
+                            CharacterTier.HARD
                     ), new CharacterTemplate(
                             "Werewolf",
                             new CharacterBase(
@@ -202,7 +202,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Claws")
                                             .orElseThrow(),
-                            CharacterDifficulty.HARD
+                            CharacterTier.HARD
                     ), new CharacterTemplate(
                             "Demon",
                             new CharacterBase(
@@ -212,7 +212,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
-                            CharacterDifficulty.HARD
+                            CharacterTier.HARD
                     ), new CharacterTemplate(
                             "Fire Drake",
                             new CharacterBase(
@@ -222,7 +222,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Fire Breath")
                                             .orElseThrow(),
-                            CharacterDifficulty.HARD
+                            CharacterTier.HARD
                     ),
 
                     new CharacterTemplate(
@@ -234,7 +234,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Fire Breath")
                                             .orElseThrow(),
-                            CharacterDifficulty.BOSS
+                            CharacterTier.BOSS
                     ), new CharacterTemplate(
                             "Lich",
                             new CharacterBase(
@@ -244,7 +244,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
-                            CharacterDifficulty.BOSS
+                            CharacterTier.BOSS
                     ), new CharacterTemplate(
                             "Demon Lord",
                             new CharacterBase(
@@ -254,7 +254,7 @@ public class DataSeeder implements ApplicationRunner {
                             ),
                             weaponRepository.findById("Dark Magic")
                                             .orElseThrow(),
-                            CharacterDifficulty.BOSS
+                            CharacterTier.BOSS
                     )
             ));
         }

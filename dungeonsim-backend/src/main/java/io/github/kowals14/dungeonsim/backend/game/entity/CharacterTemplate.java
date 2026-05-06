@@ -1,6 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.entity;
 
-import io.github.kowals14.dungeonsim.backend.game.enums.CharacterDifficulty;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
 import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import jakarta.persistence.*;
 
@@ -23,18 +23,18 @@ public class CharacterTemplate {
     private Weapon weapon;
 
     @Enumerated (EnumType.STRING)
-    private CharacterDifficulty difficulty;
+    private CharacterTier tier;
 
     public CharacterTemplate(
             String name,
             CharacterBase characterBase,
             Weapon weapon,
-            CharacterDifficulty difficulty
+            CharacterTier tier
     ) {
         this.name = name;
         this.characterBase = characterBase;
         this.weapon = weapon;
-        this.difficulty = difficulty;
+        this.tier = tier;
     }
 
     public CharacterTemplate() { }
@@ -47,5 +47,5 @@ public class CharacterTemplate {
 
     public String getName() { return name; }
 
-    public CharacterDifficulty getDifficulty() { return difficulty; }
+    public CharacterTier getTier() { return tier; }
 }

@@ -2,6 +2,7 @@ package io.github.kowals14.dungeonsim.backend.game.mapper;
 
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.shared.dto.TileDTO;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -11,8 +12,7 @@ public class TileMapper {
                 tile.getActorId(),
                 tile.getSurface(),
                 tile.getType(),
-                tile.getX(),
-                tile.getY()
+                new Vector2D<>(tile.getX(), tile.getY())
         );
     }
 }

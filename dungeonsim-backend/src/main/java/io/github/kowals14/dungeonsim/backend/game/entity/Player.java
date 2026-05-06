@@ -21,7 +21,8 @@ public class Player {
         this.character = character;
     }
 
-    public Player() { }
+    public Player() {
+    }
 
     public UUID getUuid() { return uuid; }
 

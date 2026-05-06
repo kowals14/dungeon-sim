@@ -1,12 +1,19 @@
 package io.github.kowals14.dungeonsim.backend.game.controller;
 
+import io.github.kowals14.dungeonsim.backend.game.entity.Dungeon;
+import io.github.kowals14.dungeonsim.backend.game.entity.Room;
+import io.github.kowals14.dungeonsim.backend.game.entity.Round;
 import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
+import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.service.DungeonService;
 import io.github.kowals14.dungeonsim.backend.game.service.PlayerService;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
 import io.github.kowals14.dungeonsim.shared.dto.PlayerDTO;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import java.util.UUID;
 
 @RestController
@@ -32,13 +39,7 @@ public class GameController {
             @RequestParam (required = true) int targetX,
             @RequestParam (required = true) int targetY
     ) {
-        dungeonService.commandCharacter(
-                dungeonId,
-                actorId,
-                command,
-                targetX,
-                targetY
-        );
+        dungeonService.commandCharacter(dungeonId, actorId, command, targetX, targetY);
         return "received";
     }
 
@@ -78,5 +79,12 @@ public class GameController {
             @RequestParam UUID uuid
     ) {
         return playerService.getPlayerDTO(uuid);
+    }
+
+    @GetMapping ("/test/dungeon/generate")
+    public DungeonStateDTO testGenerateDungeon(
+            @RequestParam (required = true) DungeonTier tier
+    ) {
+        return dungeonService.testGeneration(tier);
     }
 }

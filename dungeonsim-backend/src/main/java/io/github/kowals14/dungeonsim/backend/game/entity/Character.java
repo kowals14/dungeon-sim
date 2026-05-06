@@ -2,6 +2,7 @@ package io.github.kowals14.dungeonsim.backend.game.entity;
 
 import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import jakarta.persistence.*;
 
@@ -30,12 +31,15 @@ public abstract class Character {
 
     @Enumerated (EnumType.STRING)
     private CharacterStatus status;
+    @Enumerated (EnumType.STRING)
+    private CharacterTier tier;
 
     public Character(
             String name,
             CharacterBase base,
             Weapon weapon,
-            CharacterStatus status
+            CharacterStatus status,
+            CharacterTier tier
     ) {
         this.name = name;
         this.base = base;
@@ -43,9 +47,14 @@ public abstract class Character {
                              .getHealth();
         this.weapon = weapon;
         this.status = status;
+        this.tier = tier;
     }
 
     public Character() { }
+
+    public CharacterTier getTier() { return tier; }
+
+    public void setTier(CharacterTier tier) { this.tier = tier; }
 
     public UUID getUuid() { return uuid; }
 

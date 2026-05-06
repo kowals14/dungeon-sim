@@ -2,12 +2,14 @@ package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.entity.*;
 import io.github.kowals14.dungeonsim.backend.game.entity.Character;
-import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
-import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
-import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
+import io.github.kowals14.dungeonsim.backend.game.enums.*;
 import io.github.kowals14.dungeonsim.backend.game.mapper.DungeonStateMapper;
+import io.github.kowals14.dungeonsim.backend.game.model.Attributes;
+import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import io.github.kowals14.dungeonsim.backend.game.repository.DungeonRepository;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
@@ -45,6 +47,29 @@ public class DungeonService {
         this.roomService = roomService;
     }
 
+    public DungeonStateDTO testGeneration(DungeonTier dungeonTier) {
+        List<RoomTier> roomTiers = new ArrayList<>();
+
+        for (int i = 0; i < dungeonTier.getRandomRoomCount(new Random()); i++) {
+            roomTiers.add(dungeonTier.getRandomRoomTier(new Random()));
+        }
+
+        Dungeon dungeon = new Dungeon(
+                dungeonTier, roomTiers, new Player(new PlayerCharacter(
+                "test",
+                new CharacterBase(new Attributes(5, 5, 5, 5), Species.GNOME, CharacterClass.CLERIC),
+                new Weapon(),
+                CharacterStatus.ALIVE,
+                CharacterTier.PLAYER
+        )), new Room(), new Round()
+        );
+
+        roomService.generateRoom(dungeon);
+        spawnerService.spawnCharacters(dungeon);
+
+        return dungeonStateMapper.toDungeonStateDTO(dungeon);
+    }
+
     public UUID createDungeon(
             UUID playerId,
             DungeonTier dungeonTier
@@ -57,17 +82,10 @@ public class DungeonService {
             roomTiers.add(dungeonTier.getRandomRoomTier(new Random()));
         }
 
-        Dungeon dungeon = new Dungeon(
-                dungeonTier,
-                roomTiers,
-                player,
-                new Room(),
-                new Round()
-        );
+        Dungeon dungeon = new Dungeon(dungeonTier, roomTiers, player, new Room(), new Round());
 
         roomService.generateRoom(dungeon);
         spawnerService.spawnCharacters(dungeon);
-
         dungeonRepository.save(dungeon);
 
         return dungeon.getUuid();

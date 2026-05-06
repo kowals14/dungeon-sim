@@ -3,14 +3,14 @@ package io.github.kowals14.dungeonsim.backend.game.mapper;
 import io.github.kowals14.dungeonsim.backend.game.entity.Character;
 import io.github.kowals14.dungeonsim.backend.game.entity.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.entity.Room;
+import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.shared.dto.CharacterDTO;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
+import io.github.kowals14.dungeonsim.shared.dto.TileDTO;
+import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Component;
 
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 @Component
 public class DungeonStateMapper {
@@ -42,12 +42,27 @@ public class DungeonStateMapper {
         for (Map.Entry<UUID, Character> characterEntry : room.getRoomPopulation()
                                                              .getCharacters()
                                                              .entrySet()) {
-            characterDTOSet.add(characterMapper.toCharacterDTO(characterEntry.getValue()));
+            characterDTOSet.add(characterMapper.toCharacterDTO(
+                    characterEntry.getValue(),
+                    room.getRoomPopulation()
+                        .getPosition(characterEntry.getKey())
+            ));
+        }
+
+        List<TileDTO> tileDTOList = new ArrayList<>();
+
+        for (Tile tile : room.getTiles()) {
+            tileDTOList.add(new TileDTO(
+                    tile.getActorId(),
+                    tile.getSurface(),
+                    tile.getType(),
+                    new Vector2D<>(tile.getX(), tile.getY())
+            ));
         }
 
         return new DungeonStateDTO(
                 characterDTOSet,
-                roomMapper.toRoomDTO(room),
+                tileDTOList,
                 roundMapper.toRoundDTO(dungeon.getRound())
         );
     }

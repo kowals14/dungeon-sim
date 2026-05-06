@@ -2,7 +2,7 @@ package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.entity.*;
 import io.github.kowals14.dungeonsim.backend.game.entity.Character;
-import io.github.kowals14.dungeonsim.backend.game.enums.CharacterDifficulty;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
 import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.mapper.CharacterMapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
@@ -18,26 +18,26 @@ import java.util.*;
 
 @Service
 public class SpawnerService {
-    private static final Map<RoomTier, Map<CharacterDifficulty, Integer>> SPAWN_TABLE = Map.of(
+    private static final Map<RoomTier, Map<CharacterTier, Integer>> SPAWN_TABLE = Map.of(
             RoomTier.TUTORIAL,
-            Map.of(CharacterDifficulty.EASY, 1),
+            Map.of(CharacterTier.EASY, 1),
             RoomTier.EASY,
-            Map.of(CharacterDifficulty.EASY, 2, CharacterDifficulty.MEDIUM, 1),
+            Map.of(CharacterTier.EASY, 2, CharacterTier.MEDIUM, 1),
             RoomTier.MEDIUM,
             Map.of(
-                    CharacterDifficulty.EASY,
+                    CharacterTier.EASY,
                     1,
-                    CharacterDifficulty.MEDIUM,
+                    CharacterTier.MEDIUM,
                     2,
-                    CharacterDifficulty.HARD,
+                    CharacterTier.HARD,
                     1
             ),
             RoomTier.HARD,
-            Map.of(CharacterDifficulty.MEDIUM, 2, CharacterDifficulty.HARD, 2),
+            Map.of(CharacterTier.MEDIUM, 2, CharacterTier.HARD, 2),
             RoomTier.ELITE,
-            Map.of(CharacterDifficulty.HARD, 3, CharacterDifficulty.BOSS, 1),
+            Map.of(CharacterTier.HARD, 3, CharacterTier.BOSS, 1),
             RoomTier.BOSS,
-            Map.of(CharacterDifficulty.BOSS, 1)
+            Map.of(CharacterTier.BOSS, 1)
     );
 
     private final RoomRepository roomRepository;
@@ -67,7 +67,8 @@ public class SpawnerService {
                     characterTemplate.getName(),
                     characterTemplate.getCharacterBase(),
                     characterTemplate.getWeaponEntity(),
-                    CharacterStatus.ALIVE
+                    CharacterStatus.ALIVE,
+                    characterTemplate.getTier()
             );
 
             characterRepository.save(nonPlayableCharacter);
@@ -153,7 +154,7 @@ public class SpawnerService {
 
     private Vector2D<Integer> getValidSpawn(
             Room room,
-            CharacterDifficulty difficulty,
+            CharacterTier difficulty,
             Map<Integer, List<Vector2D<Integer>>> availableTiles
     ) {
         List<Integer> yPoints = availableTiles.keySet()
@@ -181,14 +182,14 @@ public class SpawnerService {
             Dungeon dungeon
     ) {
         Room room = dungeon.getRoom();
-        Map<CharacterDifficulty, Integer> spawnCounts = SPAWN_TABLE.get(room.getRoomTier());
+        Map<CharacterTier, Integer> spawnCounts = SPAWN_TABLE.get(room.getRoomTier());
 
         Map<Integer, List<Vector2D<Integer>>> availableTiles = getAvailableTiles(room);
 
         if (availableTiles != null) {
-            for (Map.Entry<CharacterDifficulty, Integer> entry : spawnCounts.entrySet()) {
+            for (Map.Entry<CharacterTier, Integer> entry : spawnCounts.entrySet()) {
                 List<CharacterTemplate> pool =
-                        characterTemplateRepository.findByDifficulty(entry.getKey());
+                        characterTemplateRepository.findByTier(entry.getKey());
 
                 for (int i = 0; i < entry.getValue(); i++) {
                     if (pool.isEmpty()) continue;
@@ -199,7 +200,7 @@ public class SpawnerService {
                         spawnCharacter(
                                 room,
                                 npc,
-                                getValidSpawn(room, template.getDifficulty(), availableTiles)
+                                getValidSpawn(room, template.getTier(), availableTiles)
                         );
                     });
                 }
@@ -209,7 +210,7 @@ public class SpawnerService {
                     room,
                     dungeon.getPlayer()
                            .getCharacter(),
-                    getValidSpawn(room, CharacterDifficulty.PLAYER, availableTiles)
+                    getValidSpawn(room, CharacterTier.PLAYER, availableTiles)
             );
 
             Round round = new Round(dungeon.getRoom()

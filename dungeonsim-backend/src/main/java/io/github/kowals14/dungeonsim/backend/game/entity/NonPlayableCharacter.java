@@ -2,6 +2,7 @@ package io.github.kowals14.dungeonsim.backend.game.entity;
 
 import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
@@ -13,13 +14,15 @@ public class NonPlayableCharacter extends Character {
             String name,
             CharacterBase characterBase,
             Weapon weapon,
-            CharacterStatus status
+            CharacterStatus status,
+            CharacterTier tier
     ) {
         super(
                 name,
                 characterBase,
                 weapon,
-                status
+                status,
+                tier
         );
     }
 

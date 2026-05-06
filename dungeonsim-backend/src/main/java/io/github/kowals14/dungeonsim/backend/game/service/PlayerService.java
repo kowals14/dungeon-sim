@@ -11,6 +11,7 @@ import io.github.kowals14.dungeonsim.backend.game.repository.PlayerRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.WeaponRepository;
 import io.github.kowals14.dungeonsim.shared.dto.PlayerDTO;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -38,7 +39,8 @@ public class PlayerService {
                 new CharacterBase(new Attributes(2, 4, 3, 7), Species.GNOME, CharacterClass.CLERIC),
                 weaponRepository.findById("Spear")
                                 .orElseThrow(),
-                CharacterStatus.ALIVE
+                CharacterStatus.ALIVE,
+                CharacterTier.PLAYER
         );
 
         Player player = new Player(playerCharacter);
