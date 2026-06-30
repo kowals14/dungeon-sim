@@ -38,7 +38,7 @@ public class Round {
     }
 
     public Round(
-            Set<UUID> actorIdSet
+            Set<UUID> actorIdSet    
     ) {
         turnOrder = new ArrayList<>(actorIdSet);
         roundCount = 0;
@@ -47,6 +47,7 @@ public class Round {
 
     public void shuffle() {
         Collections.shuffle(turnOrder);
+        System.out.println("Turn order: " + turnOrder);
     }
 
     public List<UUID> getTurnOrder() {

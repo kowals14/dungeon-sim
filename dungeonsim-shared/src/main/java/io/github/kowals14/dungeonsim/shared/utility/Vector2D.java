@@ -1,5 +1,7 @@
 package io.github.kowals14.dungeonsim.shared.utility;
 
+import java.util.Objects;
+
 public class Vector2D<T extends Number> {
     private final T x;
     private final T y;
@@ -43,5 +45,17 @@ public class Vector2D<T extends Number> {
     @Override
     public String toString() {
         return "{" + x + ", " + y + "}";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Vector2D<?> other)) return false;
+        return x.equals(other.x) && y.equals(other.y);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y);
     }
 }

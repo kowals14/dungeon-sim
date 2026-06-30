@@ -7,4 +7,4 @@ public record RoundDTO(
         List<UUID> turnOrder,
         int roundCount,
         UUID currentTurn
-) {}
+) { }

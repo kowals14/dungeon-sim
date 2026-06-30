@@ -26,15 +26,17 @@ public class Dungeon {
     private List<RoomTier> roomTiers;
 
     private int roomIndex;
-    @OneToOne (fetch = FetchType.LAZY)
+    @OneToOne (fetch = FetchType.EAGER )
     @JoinColumn (name = "owner_player_id")
     private Player player;
-    @OneToOne (cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToOne (cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER )
     @JoinColumn (name = "current_room_id")
     private Room room;
-    @OneToOne (cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToOne (cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER )
     @JoinColumn (name = "round_id")
     private Round round;
+
+
 
     public Dungeon(
             DungeonTier tier,

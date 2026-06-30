@@ -11,4 +11,4 @@ public record CharacterDTO(
         int health,
         CharacterTier tier,
         Vector2D<Integer> coordinates
-) {}
+) { }

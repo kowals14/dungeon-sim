@@ -2,14 +2,16 @@ package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.entity.*;
 import io.github.kowals14.dungeonsim.backend.game.entity.Character;
-import io.github.kowals14.dungeonsim.backend.game.enums.*;
+import io.github.kowals14.dungeonsim.backend.game.enums.CommandResult;
+import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
+import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.mapper.DungeonStateMapper;
-import io.github.kowals14.dungeonsim.backend.game.model.Attributes;
-import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import io.github.kowals14.dungeonsim.backend.game.repository.DungeonRepository;
+import io.github.kowals14.dungeonsim.shared.dto.ActionRequestDTO;
+import io.github.kowals14.dungeonsim.shared.dto.AttackActionRequestDTO;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
+import io.github.kowals14.dungeonsim.shared.dto.MoveActionRequestDTO;
+import io.github.kowals14.dungeonsim.shared.enums.ActionType;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
@@ -49,25 +51,30 @@ public class DungeonService {
 
     public DungeonStateDTO testGeneration(DungeonTier dungeonTier) {
         List<RoomTier> roomTiers = new ArrayList<>();
+        List<ActionRequestDTO> actionLog = new ArrayList<>();
 
-        for (int i = 0; i < dungeonTier.getRandomRoomCount(new Random()); i++) {
-            roomTiers.add(dungeonTier.getRandomRoomTier(new Random()));
+        Random random = new Random();
+        for (int i = 0; i < dungeonTier.getRandomRoomCount(random); i++) {
+            roomTiers.add(dungeonTier.getRandomRoomTier(random));
         }
 
-        Dungeon dungeon = new Dungeon(
-                dungeonTier, roomTiers, new Player(new PlayerCharacter(
-                "test",
-                new CharacterBase(new Attributes(5, 5, 5, 5), Species.GNOME, CharacterClass.CLERIC),
-                new Weapon(),
-                CharacterStatus.ALIVE,
-                CharacterTier.PLAYER
-        )), new Room(), new Round()
-        );
+        Player pc = playerService.getPlayer(playerService.createPlayer("Test"));
+
+        Dungeon dungeon = new Dungeon(dungeonTier, roomTiers, pc, new Room(), new Round());
 
         roomService.generateRoom(dungeon);
         spawnerService.spawnCharacters(dungeon);
 
-        return dungeonStateMapper.toDungeonStateDTO(dungeon);
+        if (dungeon.getRound()
+                   .getCurrentTurn() != dungeon.getPlayer()
+                                               .getCharacter()
+                                               .getUuid()) {
+            getNpcTurns(dungeon, actionLog);
+        }
+
+        dungeonRepository.save(dungeon);
+
+        return dungeonStateMapper.toDungeonStateDTO(dungeon, actionLog);
     }
 
     public UUID createDungeon(
@@ -78,8 +85,9 @@ public class DungeonService {
 
         List<RoomTier> roomTiers = new ArrayList<>();
 
-        for (int i = 0; i < dungeonTier.getRandomRoomCount(new Random()); i++) {
-            roomTiers.add(dungeonTier.getRandomRoomTier(new Random()));
+        Random random = new Random();
+        for (int i = 0; i < dungeonTier.getRandomRoomCount(random); i++) {
+            roomTiers.add(dungeonTier.getRandomRoomTier(random));
         }
 
         Dungeon dungeon = new Dungeon(dungeonTier, roomTiers, player, new Room(), new Round());
@@ -91,43 +99,6 @@ public class DungeonService {
         return dungeon.getUuid();
     }
 
-    public void commandCharacter(
-            UUID dungeonId,
-            UUID actorId,
-            String command,
-            int targetX,
-            int targetY
-    ) {
-        Dungeon dungeon = getDungeon(dungeonId);
-
-        Room room = dungeon.getRoom();
-        Round round = dungeon.getRound();
-
-        Character actor = room.getRoomPopulation()
-                              .getCharacter(actorId);
-
-        Vector2D<Integer> targetPosition = new Vector2D<>(targetX, targetY);
-
-        if (roundService.validateTurn(round, actor)) {
-            if (characterService.commandCharacter(room, actor, targetPosition, command)
-                                .equals(CommandResult.COMMAND_FAILED)) {
-                System.out.println("Command failed, retry.");
-            } else {
-                System.out.println("Command succeeded.");
-                switch (roundService.hasWinner(room, round)) {
-                    case ROOM_NOT_CLEARED -> round.nextTurn();
-                    case ROOM_CLEARED -> roomCleared();
-                    case PLAYERS_DEAD -> playersDead();
-                }
-                dungeonRepository.save(dungeon);
-            }
-        }
-    }
-
-    public void roomCleared() { }
-
-    public void playersDead() { }
-
     public Dungeon getDungeon(UUID dungeonId) {
         Dungeon dungeon = dungeonRepository.findById(dungeonId)
                                            .orElseThrow();
@@ -135,7 +106,136 @@ public class DungeonService {
         return dungeon;
     }
 
-    public DungeonStateDTO getDungeonState(UUID dungeonId) {
-        return dungeonStateMapper.toDungeonStateDTO(getDungeon(dungeonId));
+    public Dungeon getDungeonFromUser(UUID userId) {
+        Dungeon dungeon = dungeonRepository.findByPlayer_Uuid(userId)
+                                           .orElseThrow();
+        roomService.reconstructPopulation(dungeon.getRoom());
+        return dungeon;
+    }
+
+    private CommandResult processActionRequest(
+            Room room,
+            ActionRequestDTO actionRequestDTO,
+            List<ActionRequestDTO> actionLog
+    ) {
+        UUID actorId = actionRequestDTO.getActorId();
+        Character actor = room.getRoomPopulation()
+                              .getCharacter(actorId);
+        Vector2D<Integer> actorPosition = actionRequestDTO.getActorPosition();
+
+        if (roomService.validateActorPosition(room, actorId, actorPosition)) {
+            switch (actionRequestDTO.getActionType()) {
+                case ATTACK -> {
+                    Vector2D<Integer> targetPosition =
+                            ((AttackActionRequestDTO) actionRequestDTO).getTargetPosition();
+                    UUID targetId = ((AttackActionRequestDTO) actionRequestDTO).getTargetId();
+
+                    if (roomService.validateActorPosition(room, targetId, targetPosition)) {
+                        if (characterService.commandCharacter(
+                                                    room,
+                                                    actor,
+                                                    actorPosition,
+                                                    targetPosition,
+                                                    ActionType.ATTACK
+                                            )
+                                            .equals(CommandResult.COMMAND_SUCCESS)) {
+                            actionLog.add(actionRequestDTO);
+                            return CommandResult.COMMAND_SUCCESS;
+                        }
+                    }
+                }
+                case MOVE -> {
+                    Vector2D<Integer> targetPosition =
+                            ((MoveActionRequestDTO) actionRequestDTO).getTargetPosition();
+                    if (characterService.commandCharacter(
+                                                room,
+                                                actor,
+                                                actorPosition,
+                                                targetPosition,
+                                                ActionType.MOVE
+                                        )
+                                        .equals(CommandResult.COMMAND_SUCCESS)) {
+                        actionLog.add(actionRequestDTO);
+                        return CommandResult.COMMAND_SUCCESS;
+                    }
+                }
+                case PASS -> {
+
+                    actionLog.add(actionRequestDTO);
+                    return CommandResult.COMMAND_SUCCESS;
+                }
+            }
+        }
+
+        return CommandResult.COMMAND_FAILED;
+    }
+
+    private void getNpcTurns(
+            Dungeon dungeon,
+            List<ActionRequestDTO> actionLog
+    ) {
+        Room room = dungeon.getRoom();
+        Round round = dungeon.getRound();
+        UUID playerCharacterId = dungeon.getPlayer()
+                                        .getCharacter()
+                                        .getUuid();
+
+        boolean isPlayerTurn = round.getCurrentTurn()
+                                    .equals(playerCharacterId);
+        boolean roundActive = true;
+
+        while (!isPlayerTurn && roundActive) {
+            switch (roundService.hasWinner(room, round)) {
+                case ROOM_NOT_CLEARED -> {
+                    processActionRequest(
+                            room,
+                            characterService.getNPCAction(dungeon, round.getCurrentTurn()),
+                            actionLog
+                    );
+                    dungeonRepository.save(dungeon);
+                    round.nextTurn();
+                }
+                case ROOM_CLEARED -> {
+                    dungeon.setRoomIndex(dungeon.getRoomIndex() + 1);
+                    roundActive = false;
+                }
+                case PLAYERS_DEAD -> roundActive = false;
+            }
+
+            isPlayerTurn = round.getCurrentTurn()
+                                .equals(playerCharacterId);
+        }
+    }
+
+    public DungeonStateDTO playerTurn(
+            String userId,
+            ActionRequestDTO actionRequestDTO
+    ) {
+        List<ActionRequestDTO> actionLog = new ArrayList<>();
+        Dungeon dungeon = getDungeonFromUser(UUID.fromString(userId));
+
+        if (playerService.isPlayerActor(UUID.fromString(userId), actionRequestDTO.getActorId())) {
+
+            if (dungeon.getRound()
+                       .getCurrentTurn()
+                       .equals(actionRequestDTO.getActorId())) {
+                Room room = dungeon.getRoom();
+
+                if (processActionRequest(
+                        room,
+                        actionRequestDTO,
+                        actionLog
+                ).equals(CommandResult.COMMAND_SUCCESS)) {
+                    dungeon.getRound()
+                           .nextTurn();
+                    getNpcTurns(dungeon, actionLog);
+                }
+            }
+        }
+
+        dungeonRepository.save(dungeon);
+
+        return dungeonStateMapper.toDungeonStateDTO(dungeon, actionLog);
     }
 }
+

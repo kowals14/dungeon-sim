@@ -4,6 +4,7 @@ import io.github.kowals14.dungeonsim.backend.game.entity.Character;
 import io.github.kowals14.dungeonsim.backend.game.entity.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
+import io.github.kowals14.dungeonsim.shared.dto.ActionRequestDTO;
 import io.github.kowals14.dungeonsim.shared.dto.CharacterDTO;
 import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
 import io.github.kowals14.dungeonsim.shared.dto.TileDTO;
@@ -31,7 +32,7 @@ public class DungeonStateMapper {
         this.playerMapper = playerMapper;
     }
 
-    public DungeonStateDTO toDungeonStateDTO(Dungeon dungeon) {
+    public DungeonStateDTO toDungeonStateDTO(Dungeon dungeon, List<ActionRequestDTO> actionLog) {
         if (dungeon == null) {
             return null;
         }
@@ -61,9 +62,12 @@ public class DungeonStateMapper {
         }
 
         return new DungeonStateDTO(
+                dungeon.getPlayer().getUuid(),
+                dungeon.getPlayer().getCharacter().getUuid(),
                 characterDTOSet,
                 tileDTOList,
-                roundMapper.toRoundDTO(dungeon.getRound())
+                roundMapper.toRoundDTO(dungeon.getRound()),
+                actionLog
         );
     }
 }

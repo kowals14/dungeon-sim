@@ -55,6 +55,11 @@ public class PlayerService {
                                .orElseThrow();
     }
 
+    public boolean isPlayerActor(UUID playerId, UUID actorId) {
+        Player player =  getPlayer(playerId);
+        return player.getCharacter().getUuid().equals(actorId);
+    }
+
     public PlayerDTO getPlayerDTO(UUID uuid) {
         Player player = getPlayer(uuid);
         if (player != null) {

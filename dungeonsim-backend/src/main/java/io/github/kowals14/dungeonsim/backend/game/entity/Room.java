@@ -65,6 +65,9 @@ public class Room {
     }
 
     public Tile getTile(Vector2D<Integer> vector2D) {
+        if(vector2D.getX() * height + vector2D.getY() < 0) {
+            System.out.println("Boop");
+        }
         return tiles.get(vector2D.getX() * height + vector2D.getY());
     }
 }

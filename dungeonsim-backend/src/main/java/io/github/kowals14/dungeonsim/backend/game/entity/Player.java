@@ -15,6 +15,7 @@ public class Player {
     @JoinColumn (name = "character_id", referencedColumnName = "character_id")
     private PlayerCharacter character;
 
+
     public Player(
             PlayerCharacter character
     ) {

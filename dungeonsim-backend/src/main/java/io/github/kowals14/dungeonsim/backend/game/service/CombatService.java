@@ -21,15 +21,12 @@ public class CombatService {
     public AttackResult attack(
             Room room,
             Character actor,
+            Character target,
+            Vector2D<Integer> actorPosition,
             Vector2D<Integer> targetPosition
     ) {
-        AttackResult result = evaluateAttack(room, actor, targetPosition);
+        AttackResult result = evaluateAttack(room, actor, target, actorPosition, targetPosition);
         if (result.equals(AttackResult.SUCCESS)) {
-            Character target = room.getRoomPopulation()
-                                   .getCharacter(room.getTile(targetPosition)
-                                                     .getActorId());
-
-            assert (target != null);
 
             int hitRoll = actor.getWeapon()
                                .getHitDie()
@@ -57,9 +54,7 @@ public class CombatService {
                                   .roll();
                 target.applyDamage(damage);
                 System.out.println(actor.getName() + " hit " + target.getName() + " for " + damage +
-                                   " damage. " + target.getName() + " has " + target.getBase()
-                                                                                    .getAttributes()
-                                                                                    .getHealth() +
+                                   " damage. " + target.getName() + " has " + target.getCurrentHP() +
                                    " HP remaining.");
             } else {
                 System.out.println(actor.getName() + " missed " + target.getName() + ".");
@@ -74,38 +69,28 @@ public class CombatService {
     private AttackResult evaluateAttack(
             Room room,
             Character actor,
+            Character target,
+            Vector2D<Integer> actorPosition,
             Vector2D<Integer> targetPosition
     ) {
-        Vector2D<Integer> actorPositon = room.getRoomPopulation()
-                                             .getPosition(actor.getUuid());
-        Character target = room.getRoomPopulation()
-                               .getCharacter(room.getTile(targetPosition)
-                                                 .getActorId());
-
-        if (target != null) {
-            if (target.getStatus() == CharacterStatus.ALIVE) {
-                if (inRange(actor.getWeapon(), actorPositon, targetPosition)) {
-                    if (!gridUtils.checkObstacles(room, actorPositon, targetPosition)) {
-                        return AttackResult.SUCCESS;
-                    } else {
-                        System.out.println(
-                                actor + " cannot attack " + target + ", " + targetPosition +
-                                " is blocked by an obstacle.");
-                        return AttackResult.OBSTACLE_BLOCKING_TARGET;
-                    }
+        if (target.getStatus() == CharacterStatus.ALIVE) {
+            if (inRange(actor.getWeapon(), actorPosition, targetPosition)) {
+                if (!gridUtils.checkObstacles(room, actorPosition, targetPosition)) {
+                    return AttackResult.SUCCESS;
                 } else {
-                    System.out.println(actor + " cannot attack " + target + ", " + targetPosition +
-                                       " is outside of range for " + actor.getWeapon());
-                    return AttackResult.OUT_OF_RANGE;
+                    System.out.println(
+                            actor + " cannot attack " + target + ", " + targetPosition +
+                            " is blocked by an obstacle.");
+                    return AttackResult.OBSTACLE_BLOCKING_TARGET;
                 }
             } else {
-                System.out.println(actor + " cannot attack " + target + ", they are dead.");
-                return AttackResult.TARGET_DEAD;
+                System.out.println(actor + " cannot attack " + target + ", " + targetPosition +
+                                   " is outside of range for " + actor.getWeapon());
+                return AttackResult.OUT_OF_RANGE;
             }
         } else {
-            System.out.println(
-                    actor + " cannot attack " + targetPosition + ", it's an invalid target.");
-            return AttackResult.INVALID_TARGET;
+            System.out.println(actor + " cannot attack " + target + ", they are dead.");
+            return AttackResult.TARGET_DEAD;
         }
     }
 
@@ -123,9 +108,7 @@ public class CombatService {
             Character character,
             Room room
     ) {
-        if (character.getBase()
-                     .getAttributes()
-                     .getHealth() <= 0 && character.getStatus() == CharacterStatus.ALIVE) {
+        if (character.getCurrentHP() <= 0 && character.getStatus() == CharacterStatus.ALIVE) {
             character.setStatus(CharacterStatus.DEAD);
             if (character.getType()
                          .equals(CharacterType.PC)) {
@@ -138,6 +121,7 @@ public class CombatService {
                                      .getNpcCount() - 1);
             }
             System.out.println(character + " is now dead.");
+
         } else if (character.getBase()
                             .getAttributes()
                             .getHealth() > 0 && character.getStatus() == CharacterStatus.DEAD) {

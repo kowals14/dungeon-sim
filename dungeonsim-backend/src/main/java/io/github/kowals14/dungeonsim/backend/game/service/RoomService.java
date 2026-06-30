@@ -72,4 +72,8 @@ public class RoomService {
             }
         }
     }
+
+    public boolean validateActorPosition(Room room, UUID actorId, Vector2D<Integer> actorPosition) {
+        return room.getRoomPopulation().getPosition(actorId).equals(actorPosition);
+    }
 }

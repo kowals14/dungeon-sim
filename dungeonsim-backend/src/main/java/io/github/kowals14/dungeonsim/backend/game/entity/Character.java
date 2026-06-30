@@ -49,7 +49,6 @@ public abstract class Character {
         this.status = status;
         this.tier = tier;
     }
-
     public Character() { }
 
     public CharacterTier getTier() { return tier; }
@@ -80,4 +79,8 @@ public abstract class Character {
 
     @Override
     public String toString() { return name + " (characterId: " + uuid + ")"; }
+
+    public int getCurrentHP() {
+        return currentHp;
+    }
 }
