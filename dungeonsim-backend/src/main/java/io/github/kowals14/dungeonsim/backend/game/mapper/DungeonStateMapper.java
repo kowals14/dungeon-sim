@@ -61,13 +61,16 @@ public class DungeonStateMapper {
             ));
         }
 
-        return new DungeonStateDTO(
-                dungeon.getPlayer().getUuid(),
+        DungeonStateDTO dungeonStateDTO = new DungeonStateDTO(
+                dungeon.getPlayer().getId(),
                 dungeon.getPlayer().getCharacter().getUuid(),
                 characterDTOSet,
                 tileDTOList,
                 roundMapper.toRoundDTO(dungeon.getRound()),
                 actionLog
         );
+
+        System.out.println("Action log size in mapper: " + actionLog.size());
+        return dungeonStateDTO;
     }
 }

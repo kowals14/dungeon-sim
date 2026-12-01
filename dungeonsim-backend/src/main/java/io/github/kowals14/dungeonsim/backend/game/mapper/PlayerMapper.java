@@ -14,7 +14,7 @@ public class PlayerMapper {
 
     public PlayerDTO toPlayerDTO(Player player) {
         return new PlayerDTO(
-                player.getUuid(),
+                player.getId(),
                 player.getCharacter().getUuid()
 
         );

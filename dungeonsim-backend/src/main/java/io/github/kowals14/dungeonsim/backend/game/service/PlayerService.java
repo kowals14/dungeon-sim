@@ -33,7 +33,7 @@ public class PlayerService {
         this.playerMapper = playerMapper;
     }
 
-    public UUID createPlayer(String name) {
+    public Integer createPlayer(String name) {
         PlayerCharacter playerCharacter = new PlayerCharacter(
                 name,
                 new CharacterBase(new Attributes(2, 4, 3, 7), Species.GNOME, CharacterClass.CLERIC),
@@ -47,20 +47,20 @@ public class PlayerService {
 
         playerRepository.save(player);
 
-        return player.getUuid();
+        return player.getId();
     }
 
-    public Player getPlayer(UUID playerId) {
+    public Player getPlayer(Integer playerId) {
         return playerRepository.findById(playerId)
                                .orElseThrow();
     }
 
-    public boolean isPlayerActor(UUID playerId, UUID actorId) {
+    public boolean isPlayerActor(Integer playerId, UUID actorId) {
         Player player =  getPlayer(playerId);
         return player.getCharacter().getUuid().equals(actorId);
     }
 
-    public PlayerDTO getPlayerDTO(UUID uuid) {
+    public PlayerDTO getPlayerDTO(Integer uuid) {
         Player player = getPlayer(uuid);
         if (player != null) {
             return playerMapper.toPlayerDTO(player);

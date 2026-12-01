@@ -9,8 +9,7 @@ public class PassActionRequestDTO extends ActionRequestDTO {
 
     public PassActionRequestDTO(
             UUID actorId,
-            Vector2D<Integer> actorPosition,
-            ActionType actionType
+            Vector2D<Integer> actorPosition
     ) {
         super(actorId, actorPosition, ActionType.PASS);
     }

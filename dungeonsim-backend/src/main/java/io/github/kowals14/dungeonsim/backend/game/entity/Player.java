@@ -8,8 +8,7 @@ import java.util.UUID;
 @Table (name = "player")
 public class Player {
     @Id
-    @GeneratedValue (strategy = GenerationType.UUID)
-    private UUID uuid;
+    private Integer id;
 
     @OneToOne (cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn (name = "character_id", referencedColumnName = "character_id")
@@ -25,7 +24,7 @@ public class Player {
     public Player() {
     }
 
-    public UUID getUuid() { return uuid; }
+    public Integer getId() { return id; }
 
     public PlayerCharacter getCharacter() { return character; }
 
@@ -35,6 +34,6 @@ public class Player {
 
     @Override
     public String toString() {
-        return "Player (playerId: " + uuid + ") -> " + character.toString();
+        return "Player (playerId: " + id + ") -> " + character.toString();
     }
 }

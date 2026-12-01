@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import io.github.kowals14.dungeonsim.shared.enums.ActionType;
 import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
 
+import java.util.Objects;
 import java.util.UUID;
 
 @JsonTypeInfo (use = JsonTypeInfo.Id.NAME, property = "actionType")
@@ -44,5 +45,18 @@ public abstract class ActionRequestDTO {
 
     public void setActionType(ActionType actionType) {
         this.actionType = actionType;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof ActionRequestDTO that)) return false;
+        return Objects.equals(actorId, that.actorId) &&
+               Objects.equals(actorPosition, that.actorPosition) &&
+               actionType == that.actionType;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(actorId, actorPosition, actionType);
     }
 }

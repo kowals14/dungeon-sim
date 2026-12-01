@@ -78,7 +78,7 @@ public class DungeonService {
     }
 
     public UUID createDungeon(
-            UUID playerId,
+            Integer playerId,
             DungeonTier dungeonTier
     ) {
         Player player = playerService.getPlayer(playerId);
@@ -214,7 +214,7 @@ public class DungeonService {
         List<ActionRequestDTO> actionLog = new ArrayList<>();
         Dungeon dungeon = getDungeonFromUser(UUID.fromString(userId));
 
-        if (playerService.isPlayerActor(UUID.fromString(userId), actionRequestDTO.getActorId())) {
+        if (playerService.isPlayerActor(Integer.getInteger(userId), actionRequestDTO.getActorId())) {
 
             if (dungeon.getRound()
                        .getCurrentTurn()
@@ -235,6 +235,7 @@ public class DungeonService {
 
         dungeonRepository.save(dungeon);
 
+        System.out.println("Action log size before mapper: " + actionLog.size());
         return dungeonStateMapper.toDungeonStateDTO(dungeon, actionLog);
     }
 }

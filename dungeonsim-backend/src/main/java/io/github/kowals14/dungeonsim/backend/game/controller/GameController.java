@@ -32,12 +32,13 @@ public class GameController {
             @RequestParam String userId,
             @RequestBody ActionRequestDTO actionRequestDTO
     ) {
-        return dungeonService.playerTurn(userId, actionRequestDTO);
+        DungeonStateDTO dto = dungeonService.playerTurn(userId, actionRequestDTO);
+        return dto;
     }
 
     @PostMapping ("/dungeon/create")
     public UUID createDungeon(
-            @RequestParam (required = true) UUID playerID,
+            @RequestParam (required = true) Integer playerID,
             @RequestParam (required = true) DungeonTier tier
     ) {
         return dungeonService.createDungeon(playerID, tier);
@@ -53,7 +54,7 @@ public class GameController {
     }
 
     @PostMapping ("/player/create")
-    public UUID createPlayer(
+    public Integer createPlayer(
             @RequestParam String name
     ) {
         return playerService.createPlayer(name);
@@ -61,9 +62,9 @@ public class GameController {
 
     @GetMapping ("/player/get")
     public PlayerDTO getPlayer(
-            @RequestParam UUID uuid
+            @RequestParam Integer id
     ) {
-        return playerService.getPlayerDTO(uuid);
+        return playerService.getPlayerDTO(id);
     }
 
     @GetMapping ("/test/dungeon/generate")

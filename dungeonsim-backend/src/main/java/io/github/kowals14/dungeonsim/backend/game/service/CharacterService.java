@@ -15,6 +15,7 @@ import io.github.kowals14.dungeonsim.backend.game.utility.MathHelper;
 import io.github.kowals14.dungeonsim.shared.dto.ActionRequestDTO;
 import io.github.kowals14.dungeonsim.shared.dto.AttackActionRequestDTO;
 import io.github.kowals14.dungeonsim.shared.dto.MoveActionRequestDTO;
+import io.github.kowals14.dungeonsim.shared.dto.PassActionRequestDTO;
 import io.github.kowals14.dungeonsim.shared.enums.ActionType;
 import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
 import io.github.kowals14.dungeonsim.shared.enums.TileType;
@@ -160,7 +161,7 @@ public class CharacterService {
             }
 
             // no valid move toward player — pass turn
-            return new MoveActionRequestDTO(actorId, actorPosition, actorPosition);
+            return new PassActionRequestDTO(actorId, actorPosition);
         }
 
         // out of range — move in random direction
@@ -178,7 +179,7 @@ public class CharacterService {
         }
 
         if (validMoves.isEmpty()) {
-            return new MoveActionRequestDTO(actorId, actorPosition, actorPosition);
+            return new PassActionRequestDTO(actorId, actorPosition);
         }
 
         Vector2D<Integer> randomMove = validMoves.get(new Random().nextInt(validMoves.size()));

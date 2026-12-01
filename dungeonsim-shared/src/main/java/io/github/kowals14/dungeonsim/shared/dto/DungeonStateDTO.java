@@ -7,10 +7,14 @@ import java.util.Set;
 import java.util.UUID;
 
 public record DungeonStateDTO(
-        UUID playerId,
+        Integer playerId,
         UUID playerCharacterId,
         Set<CharacterDTO> characterSet,
         List<TileDTO> tiles,
         RoundDTO round,
         List<ActionRequestDTO> actionLog
-) { }
+) {
+    public DungeonStateDTO {
+
+    }
+}
