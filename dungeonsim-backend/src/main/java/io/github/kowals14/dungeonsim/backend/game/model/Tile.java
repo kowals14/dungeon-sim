@@ -1,7 +1,7 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
-import io.github.kowals14.dungeonsim.shared.enums.TileSurface;
-import io.github.kowals14.dungeonsim.shared.enums.TileType;
+import io.github.kowals14.dungeonsim.backend.game.enums.TileSurface;
+import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
 import jakarta.persistence.Embeddable;
 
 import java.util.UUID;

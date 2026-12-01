@@ -6,9 +6,9 @@ import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.RoomPopulation;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterRepository;
-import io.github.kowals14.dungeonsim.shared.enums.TileSurface;
-import io.github.kowals14.dungeonsim.shared.enums.TileType;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.enums.TileSurface;
+import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

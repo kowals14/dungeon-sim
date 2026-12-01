@@ -4,11 +4,11 @@ import io.github.kowals14.dungeonsim.backend.game.entity.Character;
 import io.github.kowals14.dungeonsim.backend.game.entity.Dungeon;
 import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
-import io.github.kowals14.dungeonsim.shared.dto.ActionRequestDTO;
-import io.github.kowals14.dungeonsim.shared.dto.CharacterDTO;
-import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
-import io.github.kowals14.dungeonsim.shared.dto.TileDTO;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.dto.ActionRequestDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.CharacterDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.DungeonStateDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.TileDTO;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Component;
 
 import java.util.*;

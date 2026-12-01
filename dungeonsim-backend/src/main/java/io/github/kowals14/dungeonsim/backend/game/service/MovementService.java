@@ -5,8 +5,8 @@ import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.enums.MovementResult;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.utility.GridUtils;
-import io.github.kowals14.dungeonsim.shared.enums.TileType;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 @Service

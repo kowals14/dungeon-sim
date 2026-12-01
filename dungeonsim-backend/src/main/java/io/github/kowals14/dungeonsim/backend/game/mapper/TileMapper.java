@@ -1,8 +1,8 @@
 package io.github.kowals14.dungeonsim.backend.game.mapper;
 
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
-import io.github.kowals14.dungeonsim.shared.dto.TileDTO;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.dto.TileDTO;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Component;
 
 @Component

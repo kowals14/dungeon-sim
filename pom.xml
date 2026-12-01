@@ -18,7 +18,5 @@
 
     <modules>
         <module>dungeonsim-backend</module>
-        <module>dungeonsim-client</module>
-        <module>dungeonsim-shared</module>
     </modules>
 </project>

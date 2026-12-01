@@ -1,7 +1,7 @@
 package io.github.kowals14.dungeonsim.backend.game.entity;
 
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
-import io.github.kowals14.dungeonsim.shared.enums.WeaponType;
+import io.github.kowals14.dungeonsim.backend.game.enums.WeaponType;
 import jakarta.persistence.*;
 
 @Entity

@@ -1,8 +1,8 @@
 package io.github.kowals14.dungeonsim.backend.game.model;
 
 import io.github.kowals14.dungeonsim.backend.game.entity.Character;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterType;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 
 import java.util.HashMap;
 import java.util.Map;

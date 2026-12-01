@@ -6,9 +6,9 @@ import io.github.kowals14.dungeonsim.backend.game.entity.Weapon;
 import io.github.kowals14.dungeonsim.backend.game.enums.AttackResult;
 import io.github.kowals14.dungeonsim.backend.game.utility.Dice;
 import io.github.kowals14.dungeonsim.backend.game.utility.GridUtils;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterType;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterType;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 @Service

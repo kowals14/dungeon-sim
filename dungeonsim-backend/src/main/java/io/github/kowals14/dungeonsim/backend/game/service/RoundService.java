@@ -4,7 +4,7 @@ import io.github.kowals14.dungeonsim.backend.game.entity.Character;
 import io.github.kowals14.dungeonsim.backend.game.entity.Room;
 import io.github.kowals14.dungeonsim.backend.game.entity.Round;
 import io.github.kowals14.dungeonsim.backend.game.enums.WinnerResult;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;

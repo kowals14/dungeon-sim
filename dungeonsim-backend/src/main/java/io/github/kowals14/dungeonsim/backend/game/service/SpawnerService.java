@@ -2,16 +2,16 @@ package io.github.kowals14.dungeonsim.backend.game.service;
 
 import io.github.kowals14.dungeonsim.backend.game.entity.*;
 import io.github.kowals14.dungeonsim.backend.game.entity.Character;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterTier;
 import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.mapper.CharacterMapper;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.CharacterTemplateRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.RoomRepository;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
-import io.github.kowals14.dungeonsim.shared.enums.TileType;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.backend.game.enums.TileType;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 import java.util.*;

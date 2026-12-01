@@ -1,8 +1,8 @@
 package io.github.kowals14.dungeonsim.backend.game.mapper;
 
 import io.github.kowals14.dungeonsim.backend.game.entity.Character;
-import io.github.kowals14.dungeonsim.shared.dto.CharacterDTO;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.dto.CharacterDTO;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Component;
 
 @Component

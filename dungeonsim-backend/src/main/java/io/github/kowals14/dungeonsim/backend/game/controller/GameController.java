@@ -1,13 +1,11 @@
 package io.github.kowals14.dungeonsim.backend.game.controller;
 
 import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
-import io.github.kowals14.dungeonsim.shared.dto.ActionRequestDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.ActionRequestDTO;
 import io.github.kowals14.dungeonsim.backend.game.service.DungeonService;
 import io.github.kowals14.dungeonsim.backend.game.service.PlayerService;
-import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
-import io.github.kowals14.dungeonsim.shared.dto.PlayerDTO;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import io.github.kowals14.dungeonsim.backend.game.dto.DungeonStateDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.PlayerDTO;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;

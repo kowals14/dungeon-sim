@@ -3,7 +3,7 @@ package io.github.kowals14.dungeonsim.backend.game.entity;
 import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.model.RoomPopulation;
 import io.github.kowals14.dungeonsim.backend.game.model.Tile;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;

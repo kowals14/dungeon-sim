@@ -1,6 +1,6 @@
 package io.github.kowals14.dungeonsim.backend.game.enums;
 
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 
 import java.util.Random;
 

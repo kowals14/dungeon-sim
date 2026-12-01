@@ -9,9 +9,9 @@ import io.github.kowals14.dungeonsim.backend.game.model.Attributes;
 import io.github.kowals14.dungeonsim.backend.game.model.CharacterBase;
 import io.github.kowals14.dungeonsim.backend.game.repository.PlayerRepository;
 import io.github.kowals14.dungeonsim.backend.game.repository.WeaponRepository;
-import io.github.kowals14.dungeonsim.shared.dto.PlayerDTO;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterStatus;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
+import io.github.kowals14.dungeonsim.backend.game.dto.PlayerDTO;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterStatus;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterTier;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;

@@ -1,7 +1,7 @@
 package io.github.kowals14.dungeonsim.backend.game.repository;
 
 import io.github.kowals14.dungeonsim.backend.game.entity.CharacterTemplate;
-import io.github.kowals14.dungeonsim.shared.enums.CharacterTier;
+import io.github.kowals14.dungeonsim.backend.game.enums.CharacterTier;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

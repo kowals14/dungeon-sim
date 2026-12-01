@@ -11,8 +11,6 @@
         <outputRelativeToContentRoot value="true" />
         <module name="client" />
         <module name="shared" />
-        <module name="dungeonsim-client" />
-        <module name="dungeonsim-shared" />
       </profile>
       <profile name="Annotation profile for dungeonsim" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -25,6 +23,10 @@
         <module name="dungeonsim-backend" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="dungeonsim-client" target="17" />
+      <module name="dungeonsim-shared" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">

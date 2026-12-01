@@ -7,12 +7,12 @@ import io.github.kowals14.dungeonsim.backend.game.enums.DungeonTier;
 import io.github.kowals14.dungeonsim.backend.game.enums.RoomTier;
 import io.github.kowals14.dungeonsim.backend.game.mapper.DungeonStateMapper;
 import io.github.kowals14.dungeonsim.backend.game.repository.DungeonRepository;
-import io.github.kowals14.dungeonsim.shared.dto.ActionRequestDTO;
-import io.github.kowals14.dungeonsim.shared.dto.AttackActionRequestDTO;
-import io.github.kowals14.dungeonsim.shared.dto.DungeonStateDTO;
-import io.github.kowals14.dungeonsim.shared.dto.MoveActionRequestDTO;
-import io.github.kowals14.dungeonsim.shared.enums.ActionType;
-import io.github.kowals14.dungeonsim.shared.utility.Vector2D;
+import io.github.kowals14.dungeonsim.backend.game.dto.ActionRequestDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.AttackActionRequestDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.DungeonStateDTO;
+import io.github.kowals14.dungeonsim.backend.game.dto.MoveActionRequestDTO;
+import io.github.kowals14.dungeonsim.backend.game.enums.ActionType;
+import io.github.kowals14.dungeonsim.backend.game.utility.Vector2D;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
